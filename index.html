@@ -1,0 +1,3446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ECE Learning Portal — Electronics & Communication Engineering</title>
+<meta name="description" content="Complete ECE Learning Portal with AI Tutor, Virtual Formula Simulator, Video Library, Quiz Center, Notes, Discussion Forum and Progress Tracker."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+/* ============================================================
+   DESIGN SYSTEM — CSS VARIABLES
+   ============================================================ */
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-card: #1a2236;
+  --bg-card2: #1e2a40;
+  --bg-hover: #243150;
+  --border: #2a3a55;
+  --border-light: #334166;
+  --text-primary: #f0f4ff;
+  --text-secondary: #8fa3c8;
+  --text-muted: #5a7099;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-glow: rgba(59,130,246,0.25);
+  --accent2: #06b6d4;
+  --accent3: #8b5cf6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --gradient: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+  --gradient2: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  --gradient3: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 30px rgba(59,130,246,0.2);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --sidebar-w: 270px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="light"] {
+  --bg-primary: #f0f4ff;
+  --bg-secondary: #e8eeff;
+  --bg-card: #ffffff;
+  --bg-card2: #f5f8ff;
+  --bg-hover: #e0e8ff;
+  --border: #c5d4ee;
+  --border-light: #d4e0f5;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-glow: rgba(37,99,235,0.15);
+  --bg-hover: #dbeafe;
+  --shadow: 0 4px 24px rgba(0,0,0,0.1);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;overflow-x:hidden;transition:background 0.3s,color 0.3s;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;border:none;font-family:'Inter',sans-serif;}
+input,textarea,select{font-family:'Inter',sans-serif;}
+ul{list-style:none;}
+img{max-width:100%;}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg-secondary);}
+::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:3px;}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+.hidden{display:none!important;}
+.flex{display:flex;}
+.flex-col{flex-direction:column;}
+.items-center{align-items:center;}
+.justify-between{justify-content:space-between;}
+.gap-2{gap:8px;}
+.gap-3{gap:12px;}
+.gap-4{gap:16px;}
+.gap-6{gap:24px;}
+.w-full{width:100%;}
+.text-center{text-align:center;}
+.font-bold{font-weight:700;}
+.font-semibold{font-weight:600;}
+.text-sm{font-size:0.85rem;}
+.text-xs{font-size:0.75rem;}
+.text-lg{font-size:1.1rem;}
+.text-xl{font-size:1.25rem;}
+.text-2xl{font-size:1.5rem;}
+.text-3xl{font-size:2rem;}
+.text-accent{color:var(--accent);}
+.text-success{color:var(--success);}
+.text-danger{color:var(--danger);}
+.text-warning{color:var(--warning);}
+.text-muted{color:var(--text-muted);}
+.text-secondary{color:var(--text-secondary);}
+.rounded{border-radius:var(--radius-sm);}
+.rounded-lg{border-radius:var(--radius);}
+.rounded-full{border-radius:9999px;}
+.p-2{padding:8px;}
+.p-3{padding:12px;}
+.p-4{padding:16px;}
+.p-6{padding:24px;}
+.px-4{padding-left:16px;padding-right:16px;}
+.px-6{padding-left:24px;padding-right:24px;}
+.py-2{padding-top:8px;padding-bottom:8px;}
+.py-3{padding-top:12px;padding-bottom:12px;}
+.mt-2{margin-top:8px;}
+.mt-4{margin-top:16px;}
+.mt-6{margin-top:24px;}
+.mb-2{margin-bottom:8px;}
+.mb-4{margin-bottom:16px;}
+.mb-6{margin-bottom:24px;}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;font-weight:600;font-size:0.9rem;transition:var(--transition);cursor:pointer;border:none;}
+.btn-primary{background:var(--gradient);color:#fff;box-shadow:0 4px 15px var(--accent-glow);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 25px var(--accent-glow);}
+.btn-secondary{background:var(--bg-card2);color:var(--text-primary);border:1px solid var(--border);}
+.btn-secondary:hover{background:var(--bg-hover);border-color:var(--accent);}
+.btn-danger{background:#ef444420;color:var(--danger);border:1px solid #ef444440;}
+.btn-danger:hover{background:var(--danger);color:#fff;}
+.btn-success{background:#10b98120;color:var(--success);border:1px solid #10b98140;}
+.btn-sm{padding:6px 14px;font-size:0.8rem;border-radius:8px;}
+.btn-lg{padding:14px 32px;font-size:1rem;border-radius:12px;}
+.btn-icon{width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--bg-card2);border:1px solid var(--border);color:var(--text-secondary);transition:var(--transition);}
+.btn-icon:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:var(--transition);}
+.card:hover{border-color:var(--border-light);box-shadow:var(--shadow);}
+.card-sm{padding:16px;}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;align-items:center;gap:16px;transition:var(--transition);cursor:pointer;}
+.stat-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow-glow);}
+.stat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.stat-value{font-size:1.6rem;font-weight:800;color:var(--text-primary);}
+.stat-label{font-size:0.8rem;color:var(--text-muted);margin-top:2px;}
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+.form-group{display:flex;flex-direction:column;gap:8px;}
+.form-label{font-size:0.85rem;font-weight:600;color:var(--text-secondary);}
+.form-input{background:var(--bg-secondary);border:1.5px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--text-primary);font-size:0.95rem;transition:var(--transition);width:100%;}
+.form-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+.form-input::placeholder{color:var(--text-muted);}
+textarea.form-input{resize:vertical;min-height:100px;}
+select.form-input{cursor:pointer;}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:9999px;font-size:0.72rem;font-weight:600;}
+.badge-blue{background:#3b82f620;color:var(--accent);}
+.badge-green{background:#10b98120;color:var(--success);}
+.badge-yellow{background:#f59e0b20;color:var(--warning);}
+.badge-red{background:#ef444420;color:var(--danger);}
+.badge-purple{background:#8b5cf620;color:var(--accent3);}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loading-screen{position:fixed;inset:0;background:var(--bg-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.5s;}
+.loader-logo{font-size:3rem;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px;}
+.loader-bar{width:200px;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.loader-progress{height:100%;background:var(--gradient);border-radius:2px;animation:load 1.5s ease-in-out;}
+@keyframes load{from{width:0;}to{width:100%;}}
+.loader-text{margin-top:16px;color:var(--text-muted);font-size:0.85rem;}
+
+/* ============================================================
+   NAVIGATION (LANDING)
+   ============================================================ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,14,26,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:var(--transition);}
+.nav-logo{font-size:1.4rem;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;align-items:center;gap:32px;}
+.nav-links a{color:var(--text-secondary);font-weight:500;font-size:0.9rem;transition:var(--transition);}
+.nav-links a:hover{color:var(--accent);}
+.nav-actions{display:flex;gap:12px;}
+
+/* ============================================================
+   LANDING PAGE
+   ============================================================ */
+#page-landing{padding-top:80px;}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 40px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.15) 0%, transparent 70%);pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px, transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.3;pointer-events:none;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-glow);border:1px solid rgba(59,130,246,0.3);border-radius:9999px;padding:6px 16px;font-size:0.8rem;font-weight:600;color:var(--accent);margin-bottom:24px;animation:fadeInDown 0.6s ease;}
+.hero-title{font-size:clamp(2.5rem,6vw,5rem);font-weight:900;line-height:1.1;margin-bottom:24px;animation:fadeInUp 0.8s ease;}
+.hero-title span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-desc{font-size:1.15rem;color:var(--text-secondary);max-width:600px;margin:0 auto 40px;line-height:1.8;animation:fadeInUp 1s ease;}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeInUp 1.2s ease;}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:60px;flex-wrap:wrap;animation:fadeInUp 1.4s ease;}
+.hero-stat{text-align:center;}
+.hero-stat-value{font-size:2rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-stat-label{font-size:0.8rem;color:var(--text-muted);margin-top:4px;}
+
+/* Floating cards in hero */
+.floating-card{position:absolute;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:12px 16px;font-size:0.8rem;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite;}
+.floating-card:nth-child(1){top:20%;left:5%;animation-delay:0s;}
+.floating-card:nth-child(2){top:35%;right:5%;animation-delay:1s;}
+.floating-card:nth-child(3){bottom:25%;left:8%;animation-delay:2s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Features Section */
+.section{padding:80px 40px;max-width:1200px;margin:0 auto;}
+.section-badge{display:inline-block;background:var(--accent-glow);border:1px solid rgba(59,130,246,0.3);color:var(--accent);border-radius:9999px;padding:4px 14px;font-size:0.78rem;font-weight:700;margin-bottom:16px;text-transform:uppercase;letter-spacing:1px;}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:16px;}
+.section-desc{color:var(--text-secondary);font-size:1rem;max-width:500px;line-height:1.7;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:48px;}
+.feature-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:var(--transition);position:relative;overflow:hidden;}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient);transform:scaleX(0);transition:var(--transition);}
+.feature-card:hover{transform:translateY(-6px);border-color:var(--border-light);box-shadow:var(--shadow-glow);}
+.feature-card:hover::before{transform:scaleX(1);}
+.feature-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px;}
+.feature-title{font-size:1.05rem;font-weight:700;margin-bottom:8px;}
+.feature-desc{font-size:0.85rem;color:var(--text-secondary);line-height:1.6;}
+
+/* Subjects Grid (Landing) */
+.subjects-landing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:40px;}
+.subject-landing-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;transition:var(--transition);}
+.subject-landing-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:var(--shadow-glow);}
+.subject-landing-icon{font-size:2rem;margin-bottom:10px;}
+.subject-landing-name{font-weight:700;font-size:0.9rem;}
+.subject-landing-topics{font-size:0.75rem;color:var(--text-muted);margin-top:4px;}
+
+/* Testimonials */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:40px;}
+.testimonial-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;}
+.testimonial-text{font-size:0.9rem;color:var(--text-secondary);line-height:1.7;margin-bottom:20px;font-style:italic;}
+.testimonial-author{display:flex;align-items:center;gap:12px;}
+.testimonial-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0;}
+.testimonial-name{font-weight:700;font-size:0.9rem;}
+.testimonial-role{font-size:0.75rem;color:var(--text-muted);}
+.stars{color:var(--warning);font-size:0.85rem;margin-bottom:12px;}
+
+/* FAQ */
+.faq-item{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden;}
+.faq-question{padding:18px 20px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:0.95rem;transition:var(--transition);}
+.faq-question:hover{color:var(--accent);}
+.faq-arrow{transition:var(--transition);color:var(--text-muted);}
+.faq-item.open .faq-arrow{transform:rotate(180deg);color:var(--accent);}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
+.faq-item.open .faq-answer{max-height:200px;padding:0 20px 18px;}
+.faq-answer p{color:var(--text-secondary);font-size:0.9rem;line-height:1.7;}
+
+/* Landing Footer */
+.landing-footer{background:var(--bg-secondary);border-top:1px solid var(--border);padding:60px 40px 30px;margin-top:0;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto;margin-bottom:40px;}
+.footer-brand{font-size:1.3rem;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;}
+.footer-desc{font-size:0.85rem;color:var(--text-muted);line-height:1.7;}
+.footer-col-title{font-weight:700;font-size:0.9rem;margin-bottom:16px;}
+.footer-links li{margin-bottom:10px;}
+.footer-links a{color:var(--text-muted);font-size:0.85rem;transition:var(--transition);}
+.footer-links a:hover{color:var(--accent);}
+.footer-bottom{text-align:center;font-size:0.8rem;color:var(--text-muted);border-top:1px solid var(--border);padding-top:24px;max-width:1200px;margin:0 auto;}
+.social-links{display:flex;gap:12px;margin-top:16px;}
+.social-btn{width:36px;height:36px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:var(--text-muted);transition:var(--transition);}
+.social-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+/* ============================================================
+   AUTH PAGES
+   ============================================================ */
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden;}
+.auth-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(59,130,246,0.12) 0%,transparent 60%),radial-gradient(ellipse at 70% 80%,rgba(139,92,246,0.08) 0%,transparent 50%);pointer-events:none;}
+.auth-card{background:var(--bg-card);border:1px solid var(--border);border-radius:24px;padding:40px;width:100%;max-width:440px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.auth-logo{text-align:center;margin-bottom:32px;}
+.auth-logo-text{font-size:1.8rem;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.auth-logo-sub{font-size:0.8rem;color:var(--text-muted);margin-top:4px;}
+.auth-title{font-size:1.4rem;font-weight:800;margin-bottom:6px;}
+.auth-subtitle{font-size:0.85rem;color:var(--text-muted);margin-bottom:28px;}
+.auth-divider{text-align:center;margin:20px 0;position:relative;}
+.auth-divider::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:var(--border);}
+.auth-divider span{background:var(--bg-card);padding:0 12px;position:relative;font-size:0.8rem;color:var(--text-muted);}
+.auth-link{color:var(--accent);font-weight:600;cursor:pointer;transition:var(--transition);}
+.auth-link:hover{color:var(--accent-hover);}
+.auth-switch{text-align:center;font-size:0.85rem;color:var(--text-muted);margin-top:20px;}
+.password-toggle{position:relative;}
+.password-toggle .form-input{padding-right:44px;}
+.pwd-toggle-btn{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;}
+.remember-row{display:flex;align-items:center;justify-content:space-between;}
+.checkbox-label{display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer;color:var(--text-secondary);}
+.role-tabs{display:flex;gap:8px;margin-bottom:24px;}
+.role-tab{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border);background:transparent;color:var(--text-secondary);font-weight:600;font-size:0.85rem;cursor:pointer;transition:var(--transition);}
+.role-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+/* ============================================================
+   APP LAYOUT (Sidebar + Main)
+   ============================================================ */
+.app-layout{display:flex;min-height:100vh;}
+
+/* Sidebar */
+.sidebar{width:var(--sidebar-w);background:var(--bg-secondary);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;z-index:50;display:flex;flex-direction:column;transition:transform 0.3s ease,width 0.3s ease;overflow:hidden;}
+.sidebar.collapsed{width:70px;}
+.sidebar-top{padding:20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-shrink:0;}
+.sidebar-logo{font-size:1.2rem;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;overflow:hidden;}
+.sidebar-toggle{background:none;border:none;color:var(--text-muted);font-size:1.1rem;cursor:pointer;padding:4px;border-radius:8px;transition:var(--transition);flex-shrink:0;}
+.sidebar-toggle:hover{color:var(--accent);background:var(--bg-hover);}
+.sidebar-user{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.sidebar-avatar{width:40px;height:40px;border-radius:12px;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0;}
+.sidebar-user-info{overflow:hidden;}
+.sidebar-user-name{font-weight:700;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sidebar-user-role{font-size:0.72rem;color:var(--text-muted);}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px;}
+.sidebar-section-title{font-size:0.67rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:12px 10px 6px;white-space:nowrap;overflow:hidden;}
+.sidebar-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;cursor:pointer;transition:var(--transition);color:var(--text-secondary);font-weight:500;font-size:0.88rem;margin-bottom:2px;position:relative;white-space:nowrap;overflow:hidden;}
+.sidebar-item:hover{background:var(--bg-hover);color:var(--text-primary);}
+.sidebar-item.active{background:var(--accent-glow);color:var(--accent);border-left:3px solid var(--accent);}
+.sidebar-item-icon{font-size:1.1rem;flex-shrink:0;width:20px;text-align:center;}
+.sidebar-item-badge{position:absolute;right:12px;background:var(--accent);color:#fff;border-radius:9999px;padding:1px 7px;font-size:0.65rem;font-weight:700;}
+.sidebar-bottom{padding:16px;border-top:1px solid var(--border);flex-shrink:0;}
+
+/* Main Content Area */
+.main-content{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;transition:margin-left 0.3s ease;min-width:0;}
+.main-content.expanded{margin-left:70px;}
+
+/* Top Bar */
+.topbar{background:var(--bg-secondary);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;gap:16px;}
+.topbar-left{display:flex;align-items:center;gap:16px;flex:1;min-width:0;}
+.topbar-title{font-size:1.1rem;font-weight:700;white-space:nowrap;}
+.search-box{flex:1;max-width:360px;position:relative;}
+.search-input{background:var(--bg-card);border:1.5px solid var(--border);border-radius:10px;padding:9px 16px 9px 40px;color:var(--text-primary);font-size:0.88rem;width:100%;transition:var(--transition);}
+.search-input:focus{outline:none;border-color:var(--accent);}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.9rem;}
+.topbar-right{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.topbar-btn{width:38px;height:38px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--text-secondary);cursor:pointer;transition:var(--transition);position:relative;}
+.topbar-btn:hover{background:var(--bg-hover);border-color:var(--accent);color:var(--accent);}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--danger);border-radius:50%;border:2px solid var(--bg-secondary);}
+.page-content{padding:28px;flex:1;}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.dashboard-welcome{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:28px;position:relative;overflow:hidden;}
+.dashboard-welcome::before{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);}
+.welcome-title{font-size:1.6rem;font-weight:800;margin-bottom:6px;}
+.welcome-title span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.welcome-desc{color:var(--text-secondary);font-size:0.9rem;}
+.welcome-meta{display:flex;gap:20px;margin-top:16px;flex-wrap:wrap;}
+.welcome-meta-item{display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--text-muted);}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px;}
+.dashboard-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:24px;}
+.progress-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;}
+.progress-item{margin-bottom:18px;}
+.progress-item:last-child{margin-bottom:0;}
+.progress-label{display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem;}
+.progress-bar{height:8px;background:var(--border);border-radius:9999px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:9999px;transition:width 1s ease;}
+.quick-access-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;}
+.quick-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;cursor:pointer;transition:var(--transition);}
+.quick-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-glow);}
+.quick-icon{font-size:1.8rem;margin-bottom:8px;}
+.quick-label{font-size:0.78rem;font-weight:600;}
+.recent-activity{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;}
+.activity-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.activity-item:last-child{border-bottom:none;}
+.activity-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+.activity-text{font-size:0.85rem;color:var(--text-secondary);}
+.activity-time{font-size:0.75rem;color:var(--text-muted);margin-top:2px;}
+.chart-container{position:relative;height:220px;}
+
+/* ============================================================
+   SUBJECTS
+   ============================================================ */
+.subjects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;}
+.subject-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:var(--transition);}
+.subject-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-glow);border-color:var(--border-light);}
+.subject-card-top{height:90px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative;}
+.subject-card-body{padding:20px;}
+.subject-card-title{font-weight:700;font-size:1rem;margin-bottom:6px;}
+.subject-card-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.5;margin-bottom:14px;}
+.subject-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.subject-progress{margin-top:8px;}
+
+/* Subject Detail Tabs */
+.subject-detail{display:none;}
+.subject-detail.active{display:block;}
+.tab-bar{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:24px;overflow-x:auto;}
+.tab-btn{padding:10px 20px;border:none;background:none;color:var(--text-muted);font-weight:600;font-size:0.85rem;cursor:pointer;border-bottom:2px solid transparent;transition:var(--transition);white-space:nowrap;}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+.tab-btn:hover{color:var(--text-primary);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* ============================================================
+   AI TUTOR CHAT
+   ============================================================ */
+.ai-layout{display:flex;height:calc(100vh - 70px);overflow:hidden;gap:0;}
+.ai-sidebar{width:260px;background:var(--bg-secondary);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;}
+.ai-sidebar-header{padding:16px;border-bottom:1px solid var(--border);}
+.chat-history-list{flex:1;overflow-y:auto;padding:8px;}
+.chat-history-item{padding:10px 12px;border-radius:10px;cursor:pointer;transition:var(--transition);margin-bottom:4px;}
+.chat-history-item:hover{background:var(--bg-hover);}
+.chat-history-item.active{background:var(--accent-glow);border:1px solid rgba(59,130,246,0.2);}
+.chat-history-title{font-size:0.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chat-history-time{font-size:0.72rem;color:var(--text-muted);margin-top:2px;}
+.ai-main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.ai-header{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.ai-avatar{width:42px;height:42px;border-radius:12px;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.ai-messages{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px;}
+.msg{display:flex;gap:12px;animation:msgIn 0.3s ease;}
+.msg.user{flex-direction:row-reverse;}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.msg-avatar{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.msg-avatar.ai{background:var(--gradient);}
+.msg-avatar.user{background:var(--gradient2);}
+.msg-bubble{max-width:72%;padding:14px 18px;border-radius:18px;font-size:0.88rem;line-height:1.7;}
+.msg-bubble.ai{background:var(--bg-card);border:1px solid var(--border);border-bottom-left-radius:4px;}
+.msg-bubble.user{background:var(--gradient);color:#fff;border-bottom-right-radius:4px;}
+.msg-actions{display:flex;gap:8px;margin-top:8px;}
+.msg-action-btn{background:none;border:none;color:var(--text-muted);font-size:0.75rem;cursor:pointer;display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;transition:var(--transition);}
+.msg-action-btn:hover{background:var(--bg-hover);color:var(--text-primary);}
+.ai-input-area{padding:20px 24px;border-top:1px solid var(--border);flex-shrink:0;}
+.suggested-questions{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px;}
+.suggested-q{background:var(--bg-card);border:1px solid var(--border);border-radius:9999px;padding:6px 14px;font-size:0.78rem;cursor:pointer;white-space:nowrap;transition:var(--transition);flex-shrink:0;}
+.suggested-q:hover{border-color:var(--accent);color:var(--accent);}
+.ai-input-row{display:flex;gap:10px;align-items:flex-end;}
+.ai-textarea{flex:1;background:var(--bg-card);border:1.5px solid var(--border);border-radius:14px;padding:12px 16px;color:var(--text-primary);font-size:0.9rem;resize:none;height:50px;max-height:120px;transition:var(--transition);font-family:'Inter',sans-serif;overflow-y:hidden;}
+.ai-textarea:focus{outline:none;border-color:var(--accent);height:70px;}
+.ai-send-btn{width:46px;height:46px;border-radius:12px;background:var(--gradient);border:none;color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--transition);}
+.ai-send-btn:hover{transform:scale(1.05);}
+.typing-indicator{display:flex;align-items:center;gap:4px;padding:12px 16px;}
+.typing-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:typing 1.4s infinite;}
+.typing-dot:nth-child(2){animation-delay:0.2s;}
+.typing-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes typing{0%,80%,100%{opacity:0.3;transform:scale(0.8);}40%{opacity:1;transform:scale(1);}}
+pre{background:var(--bg-primary);border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;margin:10px 0;font-size:0.82rem;}
+code{font-family:'Courier New',monospace;color:#06b6d4;}
+
+/* ============================================================
+   VIDEO LIBRARY
+   ============================================================ */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.video-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:var(--transition);display:flex;flex-direction:column;}
+.video-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-glow);}
+.video-thumb{position:relative;padding-bottom:56.25%;background:var(--bg-secondary);overflow:hidden;}
+.video-thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+.video-info{padding:16px;flex:1;display:flex;flex-direction:column;justify-content:between;}
+.video-title{font-weight:700;font-size:0.9rem;margin-bottom:6px;line-height:1.4;}
+.video-meta{display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-top:auto;}
+.video-duration{background:var(--bg-secondary);padding:2px 8px;border-radius:6px;}
+
+/* ============================================================
+   QUIZ CENTER
+   ============================================================ */
+.quiz-start{text-align:center;max-width:500px;margin:0 auto;padding:40px 20px;}
+.quiz-icon{font-size:4rem;margin-bottom:16px;}
+.quiz-select-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:24px 0;}
+.quiz-level-btn{background:var(--bg-card);border:2px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:var(--transition);text-align:center;}
+.quiz-level-btn:hover,.quiz-level-btn.active{border-color:var(--accent);background:var(--accent-glow);}
+.quiz-level-icon{font-size:1.8rem;margin-bottom:8px;}
+.quiz-level-name{font-weight:700;font-size:0.85rem;}
+.quiz-active{max-width:700px;margin:0 auto;}
+.quiz-header{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;}
+.quiz-progress-track{flex:1;height:6px;background:var(--border);border-radius:9999px;margin:0 20px;overflow:hidden;}
+.quiz-progress-fill{height:100%;background:var(--gradient);border-radius:9999px;transition:width 0.5s;}
+.quiz-timer{font-size:1.4rem;font-weight:800;color:var(--accent);min-width:60px;text-align:center;}
+.quiz-question-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;}
+.quiz-q-num{font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;}
+.quiz-q-text{font-size:1.05rem;font-weight:600;line-height:1.6;margin-bottom:24px;}
+.quiz-options{display:flex;flex-direction:column;gap:12px;}
+.quiz-option{background:var(--bg-secondary);border:2px solid var(--border);border-radius:12px;padding:14px 18px;cursor:pointer;transition:var(--transition);font-size:0.9rem;display:flex;align-items:center;gap:12px;}
+.quiz-option:hover{border-color:var(--accent);background:var(--accent-glow);}
+.quiz-option.selected{border-color:var(--accent);background:var(--accent-glow);color:var(--accent);}
+.quiz-option.correct{border-color:var(--success);background:#10b98120;color:var(--success);}
+.quiz-option.wrong{border-color:var(--danger);background:#ef444420;color:var(--danger);}
+.quiz-option-letter{width:28px;height:28px;border-radius:8px;background:var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;flex-shrink:0;}
+.quiz-nav{display:flex;justify-content:space-between;margin-top:20px;}
+.quiz-result{text-align:center;padding:40px 20px;}
+.result-score-circle{width:140px;height:140px;border-radius:50%;margin:0 auto 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:6px solid var(--accent);background:var(--accent-glow);}
+.result-score-num{font-size:2.5rem;font-weight:900;color:var(--accent);}
+.result-score-label{font-size:0.75rem;color:var(--text-muted);}
+
+/* ============================================================
+   NOTES SECTION
+   ============================================================ */
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;}
+.note-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px;transition:var(--transition);}
+.note-card:hover{border-color:var(--border-light);box-shadow:var(--shadow);}
+.note-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.note-title{font-weight:700;font-size:0.95rem;}
+.note-meta{font-size:0.78rem;color:var(--text-muted);}
+.note-actions{display:flex;gap:8px;margin-top:auto;}
+
+/* ============================================================
+   DISCUSSION FORUM
+   ============================================================ */
+.forum-post{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;transition:var(--transition);}
+.forum-post:hover{border-color:var(--border-light);}
+.forum-post-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;}
+.forum-avatar{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0;}
+.forum-post-title{font-weight:700;font-size:0.95rem;margin-bottom:4px;cursor:pointer;transition:var(--transition);}
+.forum-post-title:hover{color:var(--accent);}
+.forum-post-meta{font-size:0.75rem;color:var(--text-muted);}
+.forum-post-text{font-size:0.87rem;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;}
+.forum-post-footer{display:flex;align-items:center;gap:16px;}
+.forum-action{display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text-muted);cursor:pointer;transition:var(--transition);background:none;border:none;}
+.forum-action:hover{color:var(--accent);}
+.forum-pin{background:#f59e0b20;color:var(--warning);border-radius:6px;padding:2px 8px;font-size:0.7rem;font-weight:700;}
+.replies-section{border-top:1px solid var(--border);padding-top:16px;margin-top:16px;}
+.reply-item{background:var(--bg-secondary);border-radius:12px;padding:14px;margin-bottom:8px;}
+
+/* ============================================================
+   PROGRESS TRACKER
+   ============================================================ */
+.progress-stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:28px;}
+.progress-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px;}
+.chart-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;}
+.progress-unit-checklist{max-height:300px;overflow-y:auto;padding-right:8px;}
+.progress-unit-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);}
+.progress-unit-item:last-child{border-bottom:none;}
+
+/* ============================================================
+   ADMIN PANEL
+   ============================================================ */
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:28px;}
+.admin-action-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:var(--transition);}
+.admin-action-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.table-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{background:var(--bg-secondary);padding:14px 16px;font-size:0.8rem;font-weight:700;color:var(--text-muted);text-align:left;text-transform:uppercase;letter-spacing:0.5px;}
+.data-table td{padding:14px 16px;font-size:0.85rem;border-bottom:1px solid var(--border);}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:var(--bg-hover);}
+
+/* ============================================================
+   PROFILE PAGE
+   ============================================================ */
+.profile-banner{height:180px;border-radius:var(--radius) var(--radius) 0 0;background:var(--gradient);position:relative;margin-bottom:60px;}
+.profile-avatar-wrap{position:absolute;bottom:-44px;left:32px;}
+.profile-avatar{width:88px;height:88px;border-radius:20px;background:var(--bg-card);border:4px solid var(--bg-primary);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;}
+.profile-info{padding:0 32px 32px;}
+.profile-name{font-size:1.5rem;font-weight:800;margin-bottom:4px;}
+.profile-role{color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;}
+.profile-skills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.skill-tag{background:var(--accent-glow);border:1px solid rgba(59,130,246,0.3);color:var(--accent);border-radius:9999px;padding:4px 12px;font-size:0.75rem;font-weight:600;}
+.profile-stats{display:flex;gap:24px;margin-bottom:24px;}
+.profile-stat{text-align:center;}
+.profile-stat-value{font-size:1.4rem;font-weight:800;}
+.profile-stat-label{font-size:0.75rem;color:var(--text-muted);}
+
+/* ============================================================
+   NOTIFICATIONS
+   ============================================================ */
+.notif-item{display:flex;align-items:flex-start;gap:14px;padding:16px;border-bottom:1px solid var(--border);transition:var(--transition);cursor:pointer;}
+.notif-item:hover{background:var(--bg-hover);}
+.notif-item.unread{background:var(--accent-glow);}
+.notif-icon-wrap{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.notif-title{font-weight:600;font-size:0.88rem;margin-bottom:4px;}
+.notif-body{font-size:0.8rem;color:var(--text-secondary);}
+.notif-time{font-size:0.72rem;color:var(--text-muted);margin-top:4px;}
+
+/* ============================================================
+   SETTINGS PAGE
+   ============================================================ */
+.settings-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px;}
+.settings-item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);}
+.settings-item:last-child{border-bottom:none;}
+.settings-label{font-weight:600;font-size:0.9rem;}
+.settings-desc{font-size:0.78rem;color:var(--text-muted);margin-top:2px;}
+.toggle-switch{position:relative;width:48px;height:26px;}
+.toggle-switch input{opacity:0;width:0;height:0;}
+.toggle-slider{position:absolute;cursor:pointer;inset:0;background:var(--border);border-radius:13px;transition:var(--transition);}
+.toggle-slider::before{content:'';position:absolute;height:18px;width:18px;left:4px;bottom:4px;background:#fff;border-radius:50%;transition:var(--transition);}
+input:checked + .toggle-slider{background:var(--accent);}
+input:checked + .toggle-slider::before{transform:translateX(22px);}
+
+/* ============================================================
+   RESOURCE CARDS
+   ============================================================ */
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+.resource-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:var(--transition);}
+.resource-card:hover{border-color:var(--border-light);box-shadow:var(--shadow);}
+
+/* ============================================================
+   SCIENTIFIC CALCULATOR
+   ============================================================ */
+.calc-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+  box-shadow: var(--shadow);
+}
+.calc-display-wrap {
+  grid-column: span 5;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.calc-expr {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  min-height: 1.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calc-val {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calc-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.calc-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+.calc-btn.op {
+  background: rgba(59,130,246,0.1);
+  color: var(--accent);
+}
+.calc-btn.op:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.calc-btn.eq {
+  background: var(--gradient);
+  color: #fff;
+}
+.calc-btn.eq:hover {
+  transform: scale(1.03);
+}
+.calc-btn.clear {
+  background: rgba(239,68,68,0.1);
+  color: var(--danger);
+}
+.calc-btn.clear:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE
+   ============================================================ */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg-secondary);border-top:1px solid var(--border);z-index:60;padding:8px 0;}
+.mobile-nav-inner{display:flex;justify-content:space-around;}
+.mobile-nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:6px 10px;border-radius:10px;transition:var(--transition);color:var(--text-muted);}
+.mobile-nav-item.active{color:var(--accent);}
+.mobile-nav-icon{font-size:1.2rem;}
+.mobile-nav-label{font-size:0.62rem;font-weight:600;}
+.mobile-menu-btn{display:none;background:none;border:none;color:var(--text-primary);font-size:1.3rem;cursor:pointer;}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:49;}
+
+@media (max-width:900px) {
+  .sidebar{transform:translateX(-100%);width:var(--sidebar-w)!important;}
+  .sidebar.mobile-open{transform:translateX(0);}
+  .sidebar-overlay.active{display:block;}
+  .main-content{margin-left:0!important;}
+  .mobile-menu-btn{display:flex;}
+  .mobile-nav{display:block;}
+  .page-content{padding:16px;padding-bottom:80px;}
+  .dashboard-grid{grid-template-columns:1fr;}
+  .progress-chart-grid{grid-template-columns:1fr;}
+  .ai-sidebar{display:none;}
+  .ai-layout{height:calc(100vh - 130px);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .nav{padding:14px 20px;}
+  .nav-links{display:none;}
+  .hero{padding:60px 20px;}
+  .section{padding:50px 20px;}
+  .topbar{padding:12px 16px;}
+  .topbar-title{display:none;}
+}
+@media (max-width:480px) {
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .subjects-grid{grid-template-columns:1fr;}
+  .video-grid{grid-template-columns:1fr;}
+  .notes-grid{grid-template-columns:1fr;}
+  .resource-grid{grid-template-columns:1fr;}
+  .hero-title{font-size:2rem;}
+  .hero-stats{gap:24px;}
+  .quiz-select-grid{grid-template-columns:1fr 1fr;}
+  .auth-card{padding:28px 20px;}
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+.fade-in{animation:fadeIn 0.4s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.slide-up{animation:slideUp 0.4s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.pulse{animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+
+/* Gradient text utility */
+.grad-text{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+/* Scrollbar for ai messages */
+.ai-messages::-webkit-scrollbar{width:4px;}
+.ai-messages::-webkit-scrollbar-thumb{background:var(--border-light);}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 0.2s ease;}
+.modal-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:32px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;animation:slideUp 0.3s ease;}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.modal-title{font-size:1.2rem;font-weight:800;}
+.modal-close{background:none;border:none;color:var(--text-muted);font-size:1.2rem;cursor:pointer;padding:4px;border-radius:8px;transition:var(--transition);}
+.modal-close:hover{color:var(--danger);background:#ef444420;}
+
+/* Toast */
+.toast-container{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:0.85rem;font-weight:600;box-shadow:var(--shadow);animation:slideUp 0.3s ease;max-width:320px;}
+.toast.success{border-left:4px solid var(--success);}
+.toast.error{border-left:4px solid var(--danger);}
+.toast.info{border-left:4px solid var(--accent);}
+.toast.warning{border-left:4px solid var(--warning);}
+
+/* Section headers */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.section-h-title{font-size:1.2rem;font-weight:800;}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LOADING SCREEN
+     ============================================================ -->
+<div id="loading-screen">
+  <div class="loader-logo">&#9889; ECE Portal</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+  <div class="loader-text">Loading your learning universe...</div>
+</div>
+
+<!-- ============================================================
+     TOAST CONTAINER
+     ============================================================ -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ============================================================
+     SIDEBAR OVERLAY (mobile)
+     ============================================================ -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeMobileSidebar()"></div>
+
+<!-- ============================================================
+     PAGE: LANDING
+     ============================================================ -->
+<div id="page-landing" class="fade-in">
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">&#9889; ECE Portal</div>
+    <div class="nav-links">
+      <a href="#features-section" onclick="scrollTo('features-section')">Features</a>
+      <a href="#subjects-section">Subjects</a>
+      <a href="#testimonials-section">Reviews</a>
+      <a href="#faq-section">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-secondary btn-sm" onclick="showPage('login')">Login</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('register')">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <!-- Floating cards -->
+    <div class="floating-card" style="top:22%;left:4%">&#128300; Digital Electronics</div>
+    <div class="floating-card" style="top:40%;right:4%">&#128225; Communication Systems</div>
+    <div class="floating-card" style="bottom:28%;left:6%">&#129302; AI Tutor 24/7</div>
+    <div style="position:relative;z-index:2;">
+      <div class="hero-badge">&#127891; Trusted by 10,000+ ECE Students</div>
+      <h1 class="hero-title">
+        Master Electronics &<br/><span>Communication Engineering</span>
+      </h1>
+      <p class="hero-desc">
+        Your complete AI-powered learning portal for ECE students. Study smarter with AI tutoring, interactive simulators, quizzes, videos, and comprehensive notes.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="showPage('register')">&#128640; Start Learning Free</button>
+        <button class="btn btn-secondary btn-lg" onclick="showPage('login')">Login to Portal</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-value">10+</div><div class="hero-stat-label">ECE Subjects</div></div>
+        <div class="hero-stat"><div class="hero-stat-value">500+</div><div class="hero-stat-label">Video Lectures</div></div>
+        <div class="hero-stat"><div class="hero-stat-value">1000+</div><div class="hero-stat-label">Quiz Questions</div></div>
+        <div class="hero-stat"><div class="hero-stat-value">24/7</div><div class="hero-stat-label">AI Support</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features-section">
+    <div class="text-center mb-6">
+      <div class="section-badge">&#10024; Features</div>
+      <h2 class="section-title">Everything You Need to <span class="grad-text">Excel in ECE</span></h2>
+      <p class="section-desc" style="margin:0 auto">From AI tutoring to interactive labs — we've got every tool you need to ace your ECE degree.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#3b82f620;">&#129302;</div>
+        <div class="feature-title">AI Tutor</div>
+        <div class="feature-desc">Get instant answers to any ECE question. Our AI explains concepts, solves numericals, and creates study plans.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#06b6d420;">&#128251;</div>
+        <div class="feature-title">Virtual Simulators</div>
+        <div class="feature-desc">Simulate formulas like Ohm's Law, KVL, KCL, and Thevenin equivalent circuits interactively.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#8b5cf620;">&#129504;</div>
+        <div class="feature-title">Smart Quizzes</div>
+        <div class="feature-desc">Test your knowledge with adaptive MCQ quizzes, timed tests, and detailed score analysis.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#10b98120;">&#128196;</div>
+        <div class="feature-title">Rich Notes & PDFs</div>
+        <div class="feature-desc">Download, print, or preview comprehensive study materials and question banks.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#f59e0b20;">&#128290;</div>
+        <div class="feature-title">Formula Library</div>
+        <div class="feature-desc">Access and copy critical ECE formulas from basic network theorems to complex systems.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#ef444420;">&#128172;</div>
+        <div class="feature-title">Discussion Forum</div>
+        <div class="feature-desc">Connect with fellow ECE students, ask questions, share knowledge, and collaborate.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section class="section" id="subjects-section" style="padding-top:0;">
+    <div class="text-center mb-6">
+      <div class="section-badge">&#128218; Subjects</div>
+      <h2 class="section-title">10 Core <span class="grad-text">ECE Subjects</span> Covered</h2>
+    </div>
+    <div class="subjects-landing-grid">
+      <div class="subject-landing-card" onclick="showPage('login')"><div class="subject-landing-icon">&#128268;</div><div class="subject-landing-name">Digital Electronics</div><div class="subject-landing-topics">10 Units • 45 Videos</div></div>
+      <div class="subject-landing-card" onclick="showPage('login')"><div class="subject-landing-icon">&#128225;</div><div class="subject-landing-name">Communication Systems</div><div class="subject-landing-topics">10 Units • 38 Videos</div></div>
+      <div class="subject-landing-card" onclick="showPage('login')"><div class="subject-landing-icon">&#127898;</div><div class="subject-landing-name">Signals & Systems</div><div class="subject-landing-topics">10 Units • 32 Videos</div></div>
+      <div class="subject-landing-card" onclick="showPage('login')"><div class="subject-landing-icon">&#9889;</div><div class="subject-landing-name">Analog Electronics</div><div class="subject-landing-topics">10 Units • 40 Videos</div></div>
+      <div class="subject-landing-card" onclick="showPage('login')"><div class="subject-landing-icon">&#128187;</div><div class="subject-landing-name">VLSI Design</div><div class="subject-landing-topics">10 Units • 28 Videos</div></div>
+      <div class="subject-landing-card" onclick="showPage('login')"><div class="subject-landing-icon">&#128295;</div><div class="subject-landing-name">Microprocessors</div><div class="subject-landing-topics">10 Units • 35 Videos</div></div>
+      <div class="subject-landing-card" onclick="showPage('login')"><div class="subject-landing-icon">&#129302;</div><div class="subject-landing-name">Embedded Systems</div><div class="subject-landing-topics">10 Units • 30 Videos</div></div>
+      <div class="subject-landing-card" onclick="showPage('login')"><div class="subject-landing-icon">&#128246;</div><div class="subject-landing-name">Wireless Communication</div><div class="subject-landing-topics">10 Units • 33 Videos</div></div>
+      <div class="subject-landing-card" onclick="showPage('login')"><div class="subject-landing-icon">&#128251;</div><div class="subject-landing-name">Antennas & Wave Propagation</div><div class="subject-landing-topics">10 Units • 25 Videos</div></div>
+      <div class="subject-landing-card" onclick="showPage('login')"><div class="subject-landing-icon">&#128279;</div><div class="subject-landing-name">Network Theory</div><div class="subject-landing-topics">10 Units • 28 Videos</div></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials-section" style="padding-top:0;">
+    <div class="text-center mb-6">
+      <div class="section-badge">&#11088; Reviews</div>
+      <h2 class="section-title">Students <span class="grad-text">Love ECE Portal</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="testimonial-text">"The AI Tutor is incredible! It explained Fourier Transform to me better than any textbook. I went from struggling to scoring 95% in my exams!"</div><div class="testimonial-author"><div class="testimonial-avatar" style="background:#3b82f6;color:#fff;">R</div><div><div class="testimonial-name">Rahul Sharma</div><div class="testimonial-role">3rd Year ECE, NIT Delhi</div></div></div></div>
+      <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="testimonial-text">"Best ECE learning platform I've used. The quiz system helped me prepare for GATE. The organized notes are a lifesaver!"</div><div class="testimonial-author"><div class="testimonial-avatar" style="background:#8b5cf6;color:#fff;">P</div><div><div class="testimonial-name">Priya Patel</div><div class="testimonial-role">Final Year ECE, VIT</div></div></div></div>
+      <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="testimonial-text">"The video library and discussion forum together make this portal unbeatable. I love how everything is organized by subject!"</div><div class="testimonial-author"><div class="testimonial-avatar" style="background:#10b981;color:#fff;">A</div><div><div class="testimonial-name">Arjun Kumar</div><div class="testimonial-role">2nd Year ECE, IIT Roorkee</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq-section" style="padding-top:0;">
+    <div class="text-center mb-6">
+      <div class="section-badge">&#10067; FAQ</div>
+      <h2 class="section-title">Frequently Asked <span class="grad-text">Questions</span></h2>
+    </div>
+    <div style="max-width:700px;margin:0 auto;">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question">What is ECE Portal? <span class="faq-arrow">▼</span></div><div class="faq-answer"><p>ECE Portal is a comprehensive learning management system designed specifically for Electronics and Communication Engineering students. It includes AI tutoring, video lectures, quizzes, notes, and progress tracking.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question">Is it free to use? <span class="faq-arrow">▼</span></div><div class="faq-answer"><p>Yes! Basic access is completely free. You can access all subjects, AI tutor, and quiz features at no cost after registration.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question">What subjects are covered? <span class="faq-arrow">▼</span></div><div class="faq-answer"><p>We cover 10 core ECE subjects: Digital Electronics, Analog Electronics, Communication Systems, Signals & Systems, VLSI Design, Microprocessors, Embedded Systems, Wireless Communication, Antennas & Wave Propagation, and Network Theory.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question">How does the AI Tutor work? <span class="faq-arrow">▼</span></div><div class="faq-answer"><p>Our AI Tutor is trained specifically on ECE topics. Ask any question in natural language and get instant, detailed explanations with examples, formulas, and step-by-step solutions.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question">Can I access it on mobile? <span class="faq-arrow">▼</span></div><div class="faq-answer"><p>Absolutely! ECE Portal is fully responsive and works perfectly on Android phones, iPhones, tablets, and desktops with an optimized mobile interface.</p></div></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="landing-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">&#9889; ECE Portal</div>
+        <div class="footer-desc">Your complete learning companion for Electronics & Communication Engineering. AI-powered, student-focused, excellence-driven.</div>
+        <div class="social-links">
+          <div class="social-btn">📘</div>
+          <div class="social-btn">🐦</div>
+          <div class="social-btn">📸</div>
+          <div class="social-btn">▶️</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Portal</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showPage('login')">Dashboard</a></li>
+          <li><a href="#" onclick="showPage('login')">AI Tutor</a></li>
+          <li><a href="#" onclick="showPage('login')">Quiz Center</a></li>
+          <li><a href="#" onclick="showPage('login')">Video Library</a></li>
+          <li><a href="#" onclick="showPage('login')">Notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">📧 support@eceportal.edu</a></li>
+          <li><a href="#">📞 +91 98765 43210</a></li>
+          <li><a href="#">🏢 ECE Department</a></li>
+          <li><a href="#">📍 India</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 ECE Portal. All rights reserved. Built with ❤️ for ECE students.</div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE: LOGIN
+     ============================================================ -->
+<div id="page-login" class="hidden">
+  <div class="auth-page">
+    <div class="auth-bg"></div>
+    <div class="auth-card slide-up">
+      <div class="auth-logo">
+        <div class="auth-logo-text">&#9889; ECE Portal</div>
+        <div class="auth-logo-sub">Electronics & Communication Engineering</div>
+      </div>
+      <h2 class="auth-title">Welcome Back 👋</h2>
+      <p class="auth-subtitle">Login to continue your learning journey</p>
+      <div class="role-tabs">
+        <button class="role-tab active" id="login-role-student" onclick="setLoginRole('student')">&#127891; Student</button>
+        <button class="role-tab" id="login-role-admin" onclick="setLoginRole('admin')">&#128081; Admin</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-input" id="login-username" placeholder="Enter your username"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="password-toggle">
+            <input type="password" class="form-input" id="login-password" placeholder="Enter your password"/>
+            <button class="pwd-toggle-btn" onclick="togglePwd('login-password')">👁</button>
+          </div>
+        </div>
+        <div class="remember-row">
+          <label class="checkbox-label"><input type="checkbox" id="remember-me"/> Remember me</label>
+          <span class="auth-link text-sm" onclick="showPage('forgot')">Forgot password?</span>
+        </div>
+        <button class="btn btn-primary w-full" style="justify-content:center;padding:13px;" onclick="doLogin()">Login →</button>
+      </div>
+      <div class="auth-divider"><span>OR</span></div>
+      <div style="background:var(--bg-secondary);border-radius:12px;padding:14px;font-size:0.82rem;color:var(--text-secondary);">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-primary);">&#127891; Student Demo Login</div>
+        <div>Username: <code style="color:var(--success);">student</code> &nbsp;/&nbsp; Password: <code style="color:var(--success);">Student@123</code></div>
+        <div style="margin-top:6px;font-size:0.75rem;color:var(--text-muted);">Admin login is private. Contact the administrator for access.</div>
+      </div>
+      <div class="auth-switch">Don't have an account? <span class="auth-link" onclick="showPage('register')">Register here</span></div>
+      <div class="text-center mt-2"><span class="auth-link text-sm" onclick="showPage('landing')">← Back to Home</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: REGISTER
+     ============================================================ -->
+<div id="page-register" class="hidden">
+  <div class="auth-page">
+    <div class="auth-bg"></div>
+    <div class="auth-card slide-up">
+      <div class="auth-logo">
+        <div class="auth-logo-text">&#9889; ECE Portal</div>
+        <div class="auth-logo-sub">Join 10,000+ ECE Students</div>
+      </div>
+      <h2 class="auth-title">Create Account &#128640;</h2>
+      <p class="auth-subtitle">Start your ECE learning journey today</p>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" id="reg-first" placeholder="First name"/></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" id="reg-last" placeholder="Last name"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Username</label><input type="text" class="form-input" id="reg-username" placeholder="Choose username"/></div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="reg-email" placeholder="your@email.com"/></div>
+        <div class="form-group"><label class="form-label">Department & Semester</label><select class="form-input" id="reg-dept"><option>ECE - 1st Semester</option><option>ECE - 2nd Semester</option><option>ECE - 3rd Semester</option><option>ECE - 4th Semester</option><option>ECE - 5th Semester</option><option>ECE - 6th Semester</option><option>ECE - 7th Semester</option><option>ECE - 8th Semester</option></select></div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="password-toggle"><input type="password" class="form-input" id="reg-password" placeholder="Create strong password"/><button class="pwd-toggle-btn" onclick="togglePwd('reg-password')">👁</button></div>
+        </div>
+        <div class="form-group"><label class="form-label">Confirm Password</label><input type="password" class="form-input" id="reg-confirm" placeholder="Confirm password"/></div>
+        <label class="checkbox-label"><input type="checkbox" id="reg-terms"/> I agree to Terms of Service & Privacy Policy</label>
+        <button class="btn btn-primary w-full" style="justify-content:center;padding:13px;" onclick="doRegister()">Create Account &#128081;</button>
+      </div>
+      <div class="auth-switch">Already have an account? <span class="auth-link" onclick="showPage('login')">Login here</span></div>
+      <div class="text-center mt-2"><span class="auth-link text-sm" onclick="showPage('landing')">← Back to Home</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: FORGOT PASSWORD
+     ============================================================ -->
+<div id="page-forgot" class="hidden">
+  <div class="auth-page">
+    <div class="auth-bg"></div>
+    <div class="auth-card slide-up">
+      <div class="auth-logo"><div class="auth-logo-text">&#9889; ECE Portal</div></div>
+      <h2 class="auth-title">Reset Password 🔑</h2>
+      <p class="auth-subtitle">Enter your email to receive reset instructions</p>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" id="forgot-email" placeholder="your@email.com"/></div>
+        <button class="btn btn-primary w-full" style="justify-content:center;padding:13px;" onclick="doForgot()">Send Reset Link 📧</button>
+      </div>
+      <div class="auth-switch"><span class="auth-link" onclick="showPage('login')">← Back to Login</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     APP (Sidebar + Main) — shown after login
+     ============================================================ -->
+<div id="app-shell" class="hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo" id="sidebar-logo-text">&#9889; ECE Portal</div>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle sidebar">☰</button>
+    </div>
+    <div class="sidebar-user" id="sidebar-user-area">
+      <div class="sidebar-avatar" id="sidebar-avatar-letter">A</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name" id="sidebar-user-name">Admin User</div>
+        <div class="sidebar-user-role" id="sidebar-user-role">Administrator</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <!-- Dynamic based on role -->
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="sidebar-item w-full" onclick="doLogout()" style="color:var(--danger);">
+        <span class="sidebar-item-icon">&#128682;</span>
+        <span class="sidebar-item-label">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content" id="main-content">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" onclick="openMobileSidebar()">☰</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" placeholder="Search subjects, notes, videos..." id="global-search" oninput="handleSearch(this.value)"/>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-btn" onclick="navigateTo('notifications')" title="Notifications">
+          🔔<span class="notif-dot"></span>
+        </div>
+        <div class="topbar-btn" onclick="toggleTheme()" title="Toggle theme" id="theme-btn">🌙</div>
+        <div class="topbar-btn" onclick="navigateTo('profile')" title="Profile">👤</div>
+      </div>
+    </div>
+
+    <!-- DYNAMIC PAGE CONTENT -->
+    <div class="page-content" id="app-page-content">
+      <!-- Content rendered by JS -->
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <div class="mobile-nav">
+    <div class="mobile-nav-inner" id="mobile-nav-inner">
+      <!-- Dynamic -->
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL CONTAINER
+     ============================================================ -->
+<div id="modal-container"></div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   APP STATE
+   ============================================================ */
+const APP = {
+  currentUser: null,
+  currentRole: 'student', // 'student' | 'admin'
+  currentPage: 'dashboard',
+  theme: 'dark',
+  sidebarCollapsed: false,
+  chatHistory: [],
+  currentChat: [],
+  quizState: null,
+  users: [],
+  posts: [],
+  quizAnswers: {},
+  bookmarks: [],
+  studyLogs: [],
+  subjectProgress: {},
+  calcInput: '',
+  calcResult: '0',
+  calcExpression: '',
+  calcMemory: 0
+};
+
+/* ============================================================
+   USERS DATABASE (localStorage-backed)
+   ============================================================ */
+function initDB() {
+  let users = JSON.parse(localStorage.getItem('ece_users') || '[]');
+  if (!users.find(u => u.username === 'admin')) {
+    users.push({
+      username: 'admin', password: 'Admin@123', role: 'admin',
+      name: 'Admin User', email: 'admin@eceportal.edu',
+      dept: 'ECE Department', semester: 'All', avatar: 'A',
+      skills: ['Administration','ECE','Management'],
+      joined: '2025-01-01', studyHours: 120, quizScore: 98
+    });
+  }
+  if (!users.find(u => u.username === 'yokeswaran s')) {
+    users.push({
+      username: 'yokeswaran s', password: 'yokes525', role: 'admin',
+      name: 'Yokeswaran S', email: 'yokeswaran@eceportal.edu',
+      dept: 'ECE Department', semester: 'All', avatar: 'Y',
+      skills: ['Administration','ECE','Management'],
+      joined: '2026-07-03', studyHours: 150, quizScore: 99
+    });
+  }
+  if (!users.find(u => u.username === 'student')) {
+    users.push({
+      username: 'student', password: 'Student@123', role: 'student',
+      name: 'Rahul Sharma', email: 'rahul@student.edu',
+      dept: 'Electronics & Communication Engineering', semester: '5th Semester', avatar: 'R',
+      skills: ['Digital Electronics','VLSI','Communication Systems','Python'],
+      joined: '2025-06-01', studyHours: 48, quizScore: 78
+    });
+  }
+  localStorage.setItem('ece_users', JSON.stringify(users));
+  APP.users = users;
+
+  // Bookmarks
+  APP.bookmarks = JSON.parse(localStorage.getItem('ece_bookmarks') || '[]');
+
+  // Study Logs
+  APP.studyLogs = JSON.parse(localStorage.getItem('ece_study_logs') || '[{"date":"2026-06-28","hours":2,"notes":"Studied KVL and mesh analysis"},{"date":"2026-06-29","hours":3,"notes":"Completed MOSFET saturation quiz"}]');
+
+  // Subject Progress
+  APP.subjectProgress = JSON.parse(localStorage.getItem('ece_subject_progress') || '{}');
+
+  // Videos
+  if (!localStorage.getItem('ece_custom_videos')) {
+    localStorage.setItem('ece_custom_videos', JSON.stringify([]));
+  }
+
+  // Posts
+  if (!localStorage.getItem('ece_posts')) {
+    localStorage.setItem('ece_posts', JSON.stringify([
+      {id:1,author:'Rahul Sharma',avatar:'R',color:'#3b82f6',title:'How does Fourier Transform differ from Laplace Transform?',text:'I often get confused between these two transforms. Can anyone explain the key differences and when to use which?',subject:'Signals & Systems',likes:24,replies:[{author:'Priya',avatar:'P',color:'#8b5cf6',text:'Fourier Transform is for steady-state analysis (frequency domain for signals that exist for all time). Laplace Transform is more general and handles transients and initial conditions. Use FT for frequency analysis, LT for circuit and system analysis!',time:'2h ago'}],time:'3h ago',pinned:true},
+      {id:2,author:'Priya Patel',avatar:'P',color:'#8b5cf6',title:'VLSI Design — CMOS vs BiCMOS comparison needed',text:'Working on VLSI project. Need clarity on when to prefer BiCMOS over CMOS design.',subject:'VLSI Design',likes:18,replies:[],time:'5h ago',pinned:false},
+      {id:3,author:'Arjun Kumar',avatar:'A',color:'#10b981',title:'Best resources for Digital Communication exam preparation?',text:'My exam is in 2 weeks. Any suggestions for quick revision and important topics?',subject:'Communication Systems',likes:32,replies:[{author:'Admin',avatar:'A',color:'#f59e0b',text:'Check the Notes section for digital comm PDFs. Focus on modulation schemes (ASK, FSK, PSK, QAM), Shannon capacity theorem, and channel coding!',time:'1h ago'}],time:'1d ago',pinned:false},
+    ]));
+  }
+  APP.posts = JSON.parse(localStorage.getItem('ece_posts'));
+}
+
+/* ============================================================
+   PAGE ROUTING
+   ============================================================ */
+function showPage(page) {
+  ['landing','login','register','forgot','app-shell'].forEach(id => {
+    const el = document.getElementById('page-'+id) || document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
+  document.getElementById('page-landing')?.classList.add('hidden');
+  document.getElementById('page-login')?.classList.add('hidden');
+  document.getElementById('page-register')?.classList.add('hidden');
+  document.getElementById('page-forgot')?.classList.add('hidden');
+  document.getElementById('app-shell')?.classList.add('hidden');
+
+  if (page === 'login' || page === 'register' || page === 'forgot') {
+    document.getElementById('page-'+page).classList.remove('hidden');
+  } else if (page === 'landing') {
+    document.getElementById('page-landing').classList.remove('hidden');
+  } else {
+    document.getElementById('app-shell').classList.remove('hidden');
+  }
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function toggleTheme() {
+  APP.theme = APP.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', APP.theme);
+  document.getElementById('theme-btn').textContent = APP.theme === 'dark' ? '\uD83C\uDF19' : '\u2600\uFE0F';
+  localStorage.setItem('ece_theme', APP.theme);
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+function toggleSidebar() {
+  APP.sidebarCollapsed = !APP.sidebarCollapsed;
+  const sb = document.getElementById('sidebar');
+  const mc = document.getElementById('main-content');
+  if (APP.sidebarCollapsed) {
+    sb.classList.add('collapsed');
+    mc.classList.add('expanded');
+  } else {
+    sb.classList.remove('collapsed');
+    mc.classList.remove('expanded');
+  }
+}
+function openMobileSidebar() {
+  document.getElementById('sidebar').classList.add('mobile-open');
+  document.getElementById('sidebar-overlay').classList.add('active');
+}
+function closeMobileSidebar() {
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  document.getElementById('sidebar-overlay').classList.remove('active');
+}
+
+/* ============================================================
+   BOOKMARKS SYSTEM
+   ============================================================ */
+function toggleBookmark(type, id, title, urlOrMeta) {
+  let idx = APP.bookmarks.findIndex(b => b.type === type && b.id === id);
+  if (idx > -1) {
+    APP.bookmarks.splice(idx, 1);
+    showToast('Removed from bookmarks', 'info');
+  } else {
+    APP.bookmarks.push({type, id, title, urlOrMeta, date: new Date().toLocaleDateString()});
+    showToast('Saved to bookmarks!', 'success');
+  }
+  localStorage.setItem('ece_bookmarks', JSON.stringify(APP.bookmarks));
+  
+  if (APP.currentPage === 'bookmarks') {
+    renderBookmarks();
+  } else if (APP.currentPage === 'subjects') {
+    // If a subject panel is open, re-render it to refresh bookmark buttons
+    const activeTab = document.querySelector('.tab-btn.active');
+    if (activeTab && activeTab.textContent.includes('Notes')) {
+      activeTab.click(); 
+    }
+  }
+}
+
+function isBookmarked(type, id) {
+  return APP.bookmarks.some(b => b.type === type && b.id === id);
+}
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+let loginRole = 'student';
+function setLoginRole(role) {
+  loginRole = role;
+  document.getElementById('login-role-student').classList.toggle('active', role==='student');
+  document.getElementById('login-role-admin').classList.toggle('active', role==='admin');
+  if (role === 'admin') {
+    document.getElementById('login-username').value = '';
+    document.getElementById('login-password').value = '';
+    document.getElementById('login-username').placeholder = 'Enter admin username';
+    document.getElementById('login-password').placeholder = 'Enter admin password';
+  } else {
+    document.getElementById('login-username').value = 'student';
+    document.getElementById('login-password').value = 'Student@123';
+    document.getElementById('login-username').placeholder = 'Enter your username';
+    document.getElementById('login-password').placeholder = 'Enter your password';
+  }
+}
+
+function doLogin() {
+  const username = document.getElementById('login-username').value.trim();
+  const password = document.getElementById('login-password').value;
+  if (!username || !password) { showToast('Please enter username and password', 'error'); return; }
+  const user = APP.users.find(u => u.username === username && u.password === password);
+  if (!user) { showToast('Invalid username or password', 'error'); return; }
+  APP.currentUser = user;
+  APP.currentRole = user.role;
+  initAppShell();
+  showPage('app');
+  navigateTo('dashboard');
+  showToast(`Welcome back, ${user.name.split(' ')[0]}! \uD83C\uDF89`, 'success');
+}
+
+function doRegister() {
+  const first = document.getElementById('reg-first').value.trim();
+  const last = document.getElementById('reg-last').value.trim();
+  const username = document.getElementById('reg-username').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const dept = document.getElementById('reg-dept').value;
+  const password = document.getElementById('reg-password').value;
+  const confirm = document.getElementById('reg-confirm').value;
+  const terms = document.getElementById('reg-terms').checked;
+  if (!first||!last||!username||!email||!password) { showToast('Please fill all fields', 'error'); return; }
+  if (password !== confirm) { showToast('Passwords do not match', 'error'); return; }
+  if (password.length < 6) { showToast('Password must be at least 6 characters', 'error'); return; }
+  if (!terms) { showToast('Please accept terms of service', 'error'); return; }
+  if (APP.users.find(u => u.username === username)) { showToast('Username already taken', 'error'); return; }
+  const newUser = {
+    username, password, role: 'student',
+    name: `${first} ${last}`, email, dept, semester: dept.split('- ')[1] || '1st Semester',
+    avatar: first[0].toUpperCase(), skills: ['ECE Student'],
+    joined: new Date().toISOString().split('T')[0], studyHours: 0, quizScore: 0
+  };
+  APP.users.push(newUser);
+  localStorage.setItem('ece_users', JSON.stringify(APP.users));
+  APP.currentUser = newUser;
+  APP.currentRole = 'student';
+  initAppShell();
+  showPage('app');
+  navigateTo('dashboard');
+  showToast(`Account created! Welcome, ${first}! \uD83C\uDF89`, 'success');
+}
+
+function doForgot() {
+  const email = document.getElementById('forgot-email').value.trim();
+  if (!email) { showToast('Please enter your email', 'error'); return; }
+  showToast('Reset link sent to your email! \uD83D\uDCE7', 'success');
+  setTimeout(() => showPage('login'), 2000);
+}
+
+function doLogout() {
+  APP.currentUser = null;
+  showPage('landing');
+  showToast('Logged out successfully', 'info');
+}
+
+function togglePwd(id) {
+  const inp = document.getElementById(id);
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+/* ============================================================
+   APP SHELL INIT
+   ============================================================ */
+function initAppShell() {
+  // Update sidebar user area
+  document.getElementById('sidebar-avatar-letter').textContent = APP.currentUser.avatar;
+  document.getElementById('sidebar-user-name').textContent = APP.currentUser.name;
+  document.getElementById('sidebar-user-role').textContent = APP.currentRole === 'admin' ? 'Administrator' : APP.currentUser.dept;
+
+  // Build sidebar nav
+  buildSidebarNav();
+  buildMobileNav();
+}
+
+const STUDENT_NAV = [
+  {section:'Main'},
+  {id:'dashboard',icon:'\uD83C\uDFE0',label:'Dashboard'},
+  {id:'subjects',icon:'\uD83D\uDCDA',label:'Subjects'},
+  {id:'ai-tutor',icon:'\uD83E\uDD16',label:'AI Tutor'},
+  {id:'video-library',icon:'\uD83D\uDCFC',label:'Video Library'},
+  {section:'Learning'},
+  {id:'notes',icon:'\uD83D\uDDC4',label:'Notes & PDFs'},
+  {id:'quiz',icon:'\uD83E\uDDE0',label:'Quiz Center'},
+  {id:'resources',icon:'\uD83D\uDCE6',label:'Resources'},
+  {id:'formula-library',icon:'\uD83D\uDCEE',label:'Formula Library'},
+  {section:'Community'},
+  {id:'discussions',icon:'\uD83D\uDCAC',label:'Discussions',badge:'3'},
+  {id:'progress',icon:'\uD83D\uDCCA',label:'Progress Tracker'},
+  {id:'bookmarks',icon:'\uD83D\uDD16',label:'Bookmarks'},
+  {section:'Account'},
+  {id:'notifications',icon:'\uD83D\uDD14',label:'Notifications',badge:'5'},
+  {id:'profile',icon:'\uD83D\uDC64',label:'My Profile'},
+  {id:'settings',icon:'\u2699\uFE0F',label:'Settings'},
+];
+
+const ADMIN_NAV = [
+  {section:'Admin'},
+  {id:'dashboard',icon:'\uD83C\uDFE0',label:'Dashboard'},
+  {id:'manage-students',icon:'\uD83D\uDC65',label:'Manage Students'},
+  {id:'manage-notes',icon:'\uD83D\uDDC4',label:'Manage Notes'},
+  {id:'manage-subjects',icon:'\uD83D\uDCDA',label:'Manage Subjects'},
+  {id:'manage-quiz',icon:'\uD83E\uDDE0',label:'Manage Quiz Bank'},
+  {section:'Content'},
+  {id:'ai-tutor',icon:'\uD83E\uDD16',label:'AI Tutor'},
+  {id:'video-library',icon:'\uD83D\uDCFC',label:'Video Library'},
+  {id:'resources',icon:'\uD83D\uDCE6',label:'Resources'},
+  {section:'Analytics'},
+  {id:'progress',icon:'\uD83D\uDCCA',label:'Analytics'},
+  {id:'notifications',icon:'\uD83D\uDD14',label:'Notifications',badge:'8'},
+  {section:'Account'},
+  {id:'profile',icon:'\uD83D\uDC64',label:'Profile'},
+  {id:'settings',icon:'\u2699\uFE0F',label:'Settings'},
+];
+
+function buildSidebarNav() {
+  const nav = document.getElementById('sidebar-nav');
+  const items = APP.currentRole === 'admin' ? ADMIN_NAV : STUDENT_NAV;
+  nav.innerHTML = items.map(item => {
+    if (item.section) return `<div class="sidebar-section-title">${item.section}</div>`;
+    return `<div class="sidebar-item" id="nav-${item.id}" onclick="navigateTo('${item.id}')">
+      <span class="sidebar-item-icon">${item.icon}</span>
+      <span class="sidebar-item-label">${item.label}</span>
+      ${item.badge ? `<span class="sidebar-item-badge">${item.badge}</span>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function buildMobileNav() {
+  const mobileItems = APP.currentRole === 'admin'
+    ? [{id:'dashboard',icon:'\uD83C\uDFE0',label:'Home'},{id:'manage-students',icon:'\uD83D\uDC65',label:'Students'},{id:'ai-tutor',icon:'\uD83E\uDD16',label:'AI'},{id:'progress',icon:'\uD83D\uDCCA',label:'Stats'},{id:'profile',icon:'\uD83D\uDC64',label:'Profile'}]
+    : [{id:'dashboard',icon:'\uD83C\uDFE0',label:'Home'},{id:'subjects',icon:'\uD83D\uDCDA',label:'Subjects'},{id:'ai-tutor',icon:'\uD83E\uDD16',label:'AI Tutor'},{id:'quiz',icon:'\uD83E\uDDE0',label:'Quiz'},{id:'profile',icon:'\uD83D\uDC64',label:'Profile'}];
+  document.getElementById('mobile-nav-inner').innerHTML = mobileItems.map(i =>
+    `<div class="mobile-nav-item" id="mob-${i.id}" onclick="navigateTo('${i.id}')">
+      <div class="mobile-nav-icon">${i.icon}</div>
+      <div class="mobile-nav-label">${i.label}</div>
+    </div>`
+  ).join('');
+}
+
+function setActiveNav(pageId) {
+  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.mobile-nav-item').forEach(el => el.classList.remove('active'));
+  const navEl = document.getElementById('nav-'+pageId);
+  if (navEl) navEl.classList.add('active');
+  const mobEl = document.getElementById('mob-'+pageId);
+  if (mobEl) mobEl.classList.add('active');
+}
+
+/* ============================================================
+   NAVIGATE
+   ============================================================ */
+function navigateTo(pageId) {
+  APP.currentPage = pageId;
+  setActiveNav(pageId);
+  closeMobileSidebar();
+
+  const titles = {
+    'dashboard':'Dashboard','subjects':'Subjects','ai-tutor':'AI Tutor',
+    'video-library':'Video Library','notes':'Notes & PDFs','quiz':'Quiz Center',
+    'discussions':'Discussion Forum','progress':'Progress Tracker','bookmarks':'Bookmarks',
+    'notifications':'Notifications','profile':'My Profile','settings':'Settings',
+    'resources':'Resources','formula-library':'Formula Library',
+    'manage-students':'Manage Students','manage-notes':'Manage Notes',
+    'manage-subjects':'Manage Subjects','manage-quiz':'Manage Quiz Bank',
+  };
+  document.getElementById('topbar-title').textContent = titles[pageId] || pageId;
+
+  const content = document.getElementById('app-page-content');
+  content.classList.remove('fade-in');
+  void content.offsetWidth;
+  content.classList.add('fade-in');
+
+  const renderers = {
+    'dashboard': renderDashboard,
+    'subjects': renderSubjects,
+    'ai-tutor': renderAITutor,
+    'video-library': renderVideoLibrary,
+    'notes': renderNotes,
+    'quiz': renderQuiz,
+    'discussions': renderDiscussions,
+    'progress': renderProgress,
+    'bookmarks': renderBookmarks,
+    'notifications': renderNotifications,
+    'profile': renderProfile,
+    'settings': renderSettings,
+    'resources': renderResources,
+    'formula-library': renderFormulaLibrary,
+    'manage-students': renderManageStudents,
+    'manage-notes': renderManageNotes,
+    'manage-subjects': renderManageSubjects,
+    'manage-quiz': renderManageQuiz,
+  };
+
+  if (renderers[pageId]) {
+    content.innerHTML = '';
+    renderers[pageId]();
+  } else {
+    content.innerHTML = `<div class="card text-center p-6"><div style="font-size:3rem">\uD83D\uDEA7</div><h3 class="mt-4">Coming Soon</h3><p class="text-muted mt-2">This section is under development.</p></div>`;
+  }
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function renderDashboard() {
+  const u = APP.currentUser;
+  const isAdmin = APP.currentRole === 'admin';
+  const content = document.getElementById('app-page-content');
+
+  // Calculate dynamic stats
+  const totalStudyHours = isAdmin ? 120 : APP.studyLogs.reduce((acc, curr) => acc + parseFloat(curr.hours), 0) + u.studyHours;
+  const activeBookmarksCount = APP.bookmarks.length;
+
+  content.innerHTML = `
+    <div class="dashboard-welcome">
+      <div class="welcome-title">Good ${getGreeting()}, <span>${u.name.split(' ')[0]}</span>! \uD83D\uDC4B</div>
+      <div class="welcome-desc">${isAdmin ? 'Manage your ECE Portal — students, content, and analytics.' : 'Ready to learn something new today? Pick up where you left off.'}</div>
+      <div class="welcome-meta">
+        <div class="welcome-meta-item">\uD83D\uDCC5 ${new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
+        <div class="welcome-meta-item">\uD83C\uDF93 ${u.dept}</div>
+        ${!isAdmin?`<div class="welcome-meta-item">\uD83D\uDCDA ${u.semester}</div>`:''}
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      ${isAdmin ? `
+        <div class="stat-card" onclick="navigateTo('manage-students')"><div class="stat-icon" style="background:#3b82f620">\uD83D\uDC65</div><div><div class="stat-value">${APP.users.length}</div><div class="stat-label">Total Students</div></div></div>
+        <div class="stat-card" onclick="navigateTo('manage-notes')"><div class="stat-icon" style="background:#10b98120">\uD83D\uDDC4</div><div><div class="stat-value">24</div><div class="stat-label">Notes Uploaded</div></div></div>
+        <div class="stat-card" onclick="navigateTo('manage-quiz')"><div class="stat-icon" style="background:#8b5cf620">\uD83E\uDDE0</div><div><div class="stat-value">120</div><div class="stat-label">Quiz Questions</div></div></div>
+        <div class="stat-card" onclick="navigateTo('video-library')"><div class="stat-icon" style="background:#f59e0b20">\uD83D\uDCFC</div><div><div class="stat-value">48</div><div class="stat-label">Videos Available</div></div></div>
+      ` : `
+        <div class="stat-card" onclick="navigateTo('progress')"><div class="stat-icon" style="background:#3b82f620">\u23F1\uFE0F</div><div><div class="stat-value">${totalStudyHours}h</div><div class="stat-label">Study Hours</div></div></div>
+        <div class="stat-card" onclick="navigateTo('quiz')"><div class="stat-icon" style="background:#10b98120">\uD83E\uDDE0</div><div><div class="stat-value">${u.quizScore}%</div><div class="stat-label">Avg Quiz Score</div></div></div>
+        <div class="stat-card" onclick="navigateTo('subjects')"><div class="stat-icon" style="background:#8b5cf620">\uD83D\uDCDA</div><div><div class="stat-value">10/10</div><div class="stat-label">Subjects Active</div></div></div>
+        <div class="stat-card" onclick="navigateTo('bookmarks')"><div class="stat-icon" style="background:#f59e0b20">\uD83D\uDD16</div><div><div class="stat-value">${activeBookmarksCount}</div><div class="stat-label">Bookmarks</div></div></div>
+      `}
+    </div>
+
+    <div class="dashboard-grid">
+      <div>
+        <div class="progress-section mb-6">
+          <div class="section-header"><div class="section-h-title">\uD83D\uDCCA ${isAdmin ? 'System Overview' : 'Subject Progress'}</div></div>
+          ${isAdmin ? `
+            <canvas id="admin-chart" height="200"></canvas>
+          ` : `
+            ${SUBJECTS.map(s => {
+              const progressVal = getSubjectProgressVal(s.id);
+              return `
+                <div class="progress-item" onclick="openSubject('${s.id}')" style="cursor:pointer;">
+                  <div class="progress-label"><span>${s.name}</span><span style="color:${s.color};font-weight:700">${progressVal}%</span></div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:${progressVal}%;background:${s.color}"></div></div>
+                </div>
+              `;
+            }).join('')}
+          `}
+        </div>
+        <div class="recent-activity">
+          <div class="section-header"><div class="section-h-title">\uD83D\uDD50 Recent Activity</div></div>
+          <div id="activity-container">
+            ${APP.studyLogs.slice(0, 5).map(l => `
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--accent)"></div>
+                <div><div class="activity-text">Logged study session: ${l.notes} (${l.hours} hours)</div><div class="activity-time">${l.date}</div></div>
+              </div>
+            `).join('')}
+            <div class="activity-item">
+              <div class="activity-dot" style="background:#10b981"></div>
+              <div><div class="activity-text">Completed Digital Electronics Quiz — Score: 80%</div><div class="activity-time">2026-06-29</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card mb-4">
+          <div class="section-h-title mb-4">\uD83D\uDE80 Quick Access</div>
+          <div class="quick-access-grid">
+            <div class="quick-card" onclick="navigateTo('ai-tutor')"><div class="quick-icon">\uD83E\uDD16</div><div class="quick-label">AI Tutor</div></div>
+            <div class="quick-card" onclick="navigateTo('quiz')"><div class="quick-icon">\uD83E\uDDE0</div><div class="quick-label">Take Quiz</div></div>
+            <div class="quick-card" onclick="navigateTo('notes')"><div class="quick-icon">\uD83D\uDDC4</div><div class="quick-label">Notes</div></div>
+            <div class="quick-card" onclick="navigateTo('video-library')"><div class="quick-icon">\uD83D\uDCFC</div><div class="quick-label">Videos</div></div>
+            <div class="quick-card" onclick="navigateTo('discussions')"><div class="quick-icon">\uD83D\uDCAC</div><div class="quick-label">Forum</div></div>
+            <div class="quick-card" onclick="navigateTo('resources')"><div class="quick-icon">\uD83D\uDCE6</div><div class="quick-label">Resources</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-h-title mb-4">\uD83D\uDCC5 Upcoming Tasks</div>
+          ${[
+            {icon:'\uD83D\uDCDD',title:'Digital Comm. Assignment',sub:'Due in 2 days',color:'#ef4444'},
+            {icon:'\uD83E\uDDE0',title:'VLSI Design Quiz',sub:'Tomorrow, 10:00 AM',color:'#f59e0b'},
+            {icon:'\uD83D\uDCD6',title:'Signals & Systems Exam',sub:'Next week',color:'#3b82f6'},
+          ].map(e=>`
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
+              <div style="width:36px;height:36px;border-radius:10px;background:${e.color}20;display:flex;align-items:center;justify-content:center;">${e.icon}</div>
+              <div><div style="font-weight:600;font-size:0.85rem">${e.title}</div><div style="font-size:0.75rem;color:${e.color}">${e.sub}</div></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (isAdmin) {
+    setTimeout(()=>{
+      const ctx = document.getElementById('admin-chart')?.getContext('2d');
+      if (ctx) new Chart(ctx, {type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May','Jun'],datasets:[{label:'Students',data:[45,62,78,91,105,APP.users.length+120],backgroundColor:'rgba(59,130,246,0.7)',borderRadius:8}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(255,255,255,0.05)'}},x:{grid:{display:false}}}}});
+    },100);
+  }
+}
+
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 12) return 'morning';
+  if (h < 17) return 'afternoon';
+  return 'evening';
+}
+
+function getSubjectProgressVal(subjId) {
+  const list = APP.subjectProgress[subjId] || [];
+  const s = SUBJECTS.find(sub => sub.id === subjId);
+  if (!s) return 0;
+  const completedCount = list.filter(Boolean).length;
+  return Math.round((completedCount / s.units.length) * 100) || 0;
+}
+
+/* ============================================================
+   SUBJECTS
+   ============================================================ */
+const SUBJECTS = [
+  {id:'de',icon:'🔌',name:'Digital Electronics',desc:'Logic gates, flip-flops, counters, ADC/DAC, and digital system design.',color:'#3b82f6',units:['Number Systems','Boolean Algebra','Combinational Circuits','Sequential Circuits','Flip-Flops & Counters','Shift Registers','ADC/DAC','Memory Devices','Programmable Logic','Digital IC Design']},
+  {id:'ae',icon:'⚡',name:'Analog Electronics',desc:'Transistors, amplifiers, oscillators, and analog circuit design.',color:'#f59e0b',units:['Diodes & Applications','BJT Biasing','FET & MOSFET','Amplifier Design','Feedback Amplifiers','Oscillators','Power Amplifiers','Op-Amp Circuits','Filters','Signal Processing']},
+  {id:'cs',icon:'📡',name:'Communication Systems',desc:'Modulation techniques, digital communication, and noise analysis.',color:'#10b981',units:['AM Modulation','FM Modulation','PM Modulation','Sampling Theorem','PCM & Delta Modulation','ASK FSK PSK','Error Control Coding','Shannon Theory','Digital Receivers','Multiplexing']},
+  {id:'ss',icon:'🌊',name:'Signals & Systems',desc:'Fourier transforms, Laplace transforms, and system analysis.',color:'#8b5cf6',units:['Signals Classification','Fourier Series','Fourier Transform','Laplace Transform','Z-Transform','LTI Systems','Convolution','Sampling','DFT & FFT','State Space']},
+  {id:'vlsi',icon:'💻',name:'VLSI Design',desc:'CMOS circuits, digital layout, FPGA, and chip design.',color:'#06b6d4',units:['CMOS Technology','Logic Design','Stick Diagrams','Layout Design','Timing Analysis','Low Power Design','FPGA','Digital Testing','Memory Design','Mixed-Signal']},
+  {id:'mp',icon:'🔧',name:'Microprocessors',desc:'8085/8086 architecture, assembly language, and interfacing.',color:'#ef4444',units:['8085 Architecture','8086 Architecture','Assembly Programming','Memory Interface','I/O Interface','Interrupts','DMA','Peripheral Devices','Microcontrollers','ARM Architecture']},
+  {id:'es',icon:'🤖',name:'Embedded Systems',desc:'Real-time systems, RTOS, sensors, and embedded programming.',color:'#f59e0b',units:['Embedded C','RTOS Concepts','Timers & PWM','ADC Interfacing','UART I2C SPI','Sensor Interfacing','Arduino','STM32','IoT Basics','Embedded Testing']},
+  {id:'wc',icon:'📶',name:'Wireless Communication',desc:'Cellular networks, OFDM, MIMO, and 5G technologies.',color:'#3b82f6',units:['Wireless Channels','Fading','CDMA','OFDM','MIMO Systems','LTE Networks','5G Technology','Cognitive Radio','Spectrum Management','WiFi Bluetooth']},
+  {id:'ant',icon:'📻',name:'Antennas & Wave Propagation',desc:'Antenna theory, radiation patterns, and RF wave propagation.',color:'#10b981',units:['Antenna Basics','Dipole Antennas','Array Antennas','Aperture Antennas','Microstrip Antennas','Antenna Parameters','Ground Wave','Sky Wave','Space Wave','Radar Systems']},
+  {id:'nt',icon:'🔗',name:'Network Theory',desc:'Circuit analysis, network theorems, two-port networks.',color:'#8b5cf6',units:['KVL KCL','Network Theorems','Mesh & Node Analysis','Network Functions','Two-Port Networks','Filters','AC Circuits','Resonance','Transient Analysis','Network Synthesis']},
+];
+
+function renderSubjects() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header">
+      <div class="section-h-title">\uD83D\uDCDA ECE Subjects</div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" class="form-input" style="width:200px;" placeholder="Search subjects..." oninput="filterSubjects(this.value)"/>
+      </div>
+    </div>
+    <div class="subjects-grid" id="subjects-grid">
+      ${SUBJECTS.map(s=>`
+        <div class="subject-card" onclick="openSubject('${s.id}')">
+          <div class="subject-card-top" style="background:${s.color}20;">${s.icon}</div>
+          <div class="subject-card-body">
+            <div class="subject-card-title">${s.name}</div>
+            <div class="subject-card-desc">${s.desc}</div>
+            <div class="subject-tags">
+              <span class="badge badge-blue">${s.units.length} Units</span>
+              <span class="badge badge-green">Videos</span>
+              <span class="badge badge-purple">AI Help</span>
+            </div>
+            <div class="subject-progress">
+              <div class="progress-label text-xs"><span style="color:var(--text-muted)">Progress</span><span style="color:${s.color};font-weight:700">${getSubjectProgressVal(s.id)}%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${getSubjectProgressVal(s.id)}%;background:${s.color}"></div></div>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function filterSubjects(q) {
+  const grid = document.getElementById('subjects-grid');
+  const cards = grid.querySelectorAll('.subject-card');
+  cards.forEach((card,i)=>{
+    const s = SUBJECTS[i];
+    card.style.display = s.name.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+  });
+}
+
+function openSubject(id) {
+  const s = SUBJECTS.find(s=>s.id===id);
+  if (!s) return;
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+      <button class="btn btn-secondary btn-sm" onclick="renderSubjects()">\u2190 Back</button>
+      <div style="font-size:1.8rem;">${s.icon}</div>
+      <div>
+        <div style="font-size:1.2rem;font-weight:800;">${s.name}</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">${s.desc}</div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-overview')">\uD83D\uDCCB Overview</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-notes')">\uD83D\uDDC4 Notes</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-videos')">\uD83D\uDCFC Videos</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-quiz-s')">\uD83E\uDDE0 Quiz</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-ai')">\uD83E\uDD16 AI Help</button>
+    </div>
+    <div id="tab-overview" class="tab-panel active">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;">
+        ${s.units.map((u,i)=>`
+          <div class="card card-sm" style="cursor:pointer;" onclick="showToast('Unit ${i+1}: ${u}','info')">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:28px;height:28px;border-radius:8px;background:${s.color}20;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:${s.color}">${i+1}</div>
+              <div style="font-size:0.85rem;font-weight:600">${u}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div id="tab-notes" class="tab-panel">
+      <div class="notes-grid">
+        ${['Unit 1-3 Notes','Unit 4-6 Notes','Unit 7-10 Notes','Question Bank','Formula Sheet','Previous Year Papers'].map(n=>`
+          <div class="note-card">
+            <div class="note-icon" style="background:#3b82f620">\uD83D\uDCC4</div>
+            <div><div class="note-title">${s.name} — ${n}</div><div class="note-meta">PDF • 2.4 MB</div></div>
+            <div class="note-actions">
+              <button class="btn btn-primary btn-sm" onclick="downloadNote('${s.name} — ${n}', '${s.name}')">\u2B07 Download</button>
+              <button class="btn btn-secondary btn-sm" onclick="toggleBookmark('note', '${s.name} - ${n}', '${s.name} — ${n}', '${s.name}')">${isBookmarked('note', s.name + ' - ' + n) ? '\uD83D\uDD16 Bookmarked' : '\uD83D\uDD16 Save'}</button>
+              <button class="btn btn-secondary btn-sm" onclick="previewNote('${s.name} — ${n}', '${s.name}')">\uD83D\uDC41 Preview</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div id="tab-videos" class="tab-panel">
+      <div class="video-grid">
+        ${getSubjectVideos(s.name).map((v, idx)=>`
+          <div class="video-card">
+            <div class="video-thumb">
+              <iframe src="${v.url}" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+              <div class="video-title">${v.title}</div>
+              <div class="video-meta"><span>${v.channel}</span><span class="video-duration">${v.dur}</span></div>
+              <div style="margin-top:12px; display:flex; gap:8px;">
+                <a href="${v.url.replace('/embed/', '/watch?v=')}" target="_blank" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">\uD83D\uDE80 YouTube</a>
+                <button class="btn btn-secondary btn-sm" onclick="toggleBookmark('video', '${v.title}', '${v.title}', '${v.url}')">${isBookmarked('video', v.title) ? '\uD83D\uDD16' : '\uD83D\uDD16'}</button>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div id="tab-quiz-s" class="tab-panel">
+      <div class="quiz-start">
+        <div class="quiz-icon">${s.icon}</div>
+        <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:8px;">${s.name} Quiz</h3>
+        <p class="text-muted mb-4">Test your knowledge of ${s.name}. Choose a difficulty level to begin.</p>
+        <div class="quiz-select-grid">
+          <div class="quiz-level-btn" onclick="startQuiz('${s.id}','beginner')"><div class="quiz-level-icon">\uD83C\uDF31</div><div class="quiz-level-name">Beginner</div></div>
+          <div class="quiz-level-btn" onclick="startQuiz('${s.id}','intermediate')"><div class="quiz-level-icon">\u26A1</div><div class="quiz-level-name">Intermediate</div></div>
+          <div class="quiz-level-btn" onclick="startQuiz('${s.id}','advanced')"><div class="quiz-level-icon">\uD83D\uDD25</div><div class="quiz-level-name">Advanced</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="tab-ai" class="tab-panel">
+      <div class="card" style="max-width:600px;margin:0 auto;text-align:center;padding:40px;">
+        <div style="font-size:3rem;margin-bottom:16px;">\u1F916</div>
+        <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:8px;">AI Tutor for ${s.name}</h3>
+        <p class="text-muted mb-4">Get instant AI-powered explanations, solutions, and study plans for ${s.name} topics.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;">
+          ${['Explain ' + s.units[0],'Generate practice problems','Create a study plan','Explain key formulas'].map(q=>`
+            <button class="suggested-q" onclick="openAIWithQuestion('${q}')" style="width:100%;text-align:left;padding:10px 16px;border-radius:10px;">${q}</button>
+          `).join('')}
+        </div>
+        <button class="btn btn-primary" onclick="navigateTo('ai-tutor')">Open AI Tutor \u1F916</button>
+      </div>
+    </div>
+  `;
+}
+
+function getSubjectVideos(subjectName) {
+  const videoMap = {
+    'Digital Electronics': [
+      {title:'Digital Electronics Full Course',url:'https://www.youtube.com/embed/M0mx8S05v60',channel:'Neso Academy',dur:'48:32'},
+      {title:'Logic Gates Explained',url:'https://www.youtube.com/embed/tYeKzXDHBkc',channel:'Khan Academy',dur:'15:20'},
+      {title:'Flip Flops & Counters',url:'https://www.youtube.com/embed/CsvkFQFjHxE',channel:'Education 4u',dur:'32:15'},
+    ],
+    'Communication Systems': [
+      {title:'AM Modulation Full Concept',url:'https://www.youtube.com/embed/9sl0r0FS6D4',channel:'Neso Academy',dur:'22:45'},
+      {title:'Digital Communication Systems',url:'https://www.youtube.com/embed/e0yUYBzLr_Q',channel:'MIT OpenCourseWare',dur:'55:10'},
+      {title:'Shannon Information Theory',url:'https://www.youtube.com/embed/R8cZh6IyNqQ',channel:'Education 4u',dur:'18:30'},
+    ],
+    'Signals & Systems': [
+      {title:'Fourier Transform Made Easy',url:'https://www.youtube.com/embed/spUNpyF58BY',channel:'3Blue1Brown',dur:'20:57'},
+      {title:'Laplace Transform Tutorial',url:'https://www.youtube.com/embed/1JnayXHhjlg',channel:'Michel van Biezen',dur:'12:35'},
+      {title:'Z-Transform Complete Guide',url:'https://www.youtube.com/embed/KKEB7EpZ0hE',channel:'Neso Academy',dur:'28:44'},
+    ],
+    'Network Theory': [
+      {title:'Ohm\'s Law & Kirchhoff\'s Laws Explained',url:'https://www.youtube.com/embed/OGaFPaLMEJ0',channel:'Neso Academy',dur:'16:22'},
+      {title:'Thevenin\'s Theorem Circuit Analysis',url:'https://www.youtube.com/embed/aZ-1k-V0h3w',channel:'Neso Academy',dur:'25:40'},
+      {title:'Norton\'s Theorem Tutorial',url:'https://www.youtube.com/embed/P4c7b8v0Pcc',channel:'Education 4u',dur:'19:15'},
+      {title:'Superposition Theorem Guide',url:'https://www.youtube.com/embed/q3N1j4JbV1M',channel:'Neso Academy',dur:'21:10'},
+    ]
+  };
+  const key = Object.keys(videoMap).find(k=>subjectName.includes(k));
+  return videoMap[key] || [
+    {title:`${subjectName} — Introduction`,url:'https://www.youtube.com/embed/dQw4w9WgXcQ',channel:'ECE Portal',dur:'25:00'},
+    {title:`${subjectName} — Advanced Concepts`,url:'https://www.youtube.com/embed/dQw4w9WgXcQ',channel:'ECE Portal',dur:'35:00'},
+  ];
+}
+
+function switchTab(btn, tabId) {
+  btn.closest('.tab-bar').querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const parent = btn.closest('.fade-in') || document.getElementById('app-page-content');
+  parent.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  const tp = document.getElementById(tabId);
+  if (tp) tp.classList.add('active');
+}
+
+/* ============================================================
+   NOTES SIMULATOR PREVIEWER AND DOWNLOADER
+   ============================================================ */
+const MOCK_NOTES_DATABASE = {
+  'Digital Electronics': {
+    intro: "Digital Electronics deals with systems that use discrete signals (1 and 0). Logic levels are typically represented by 5V (HIGH) and 0V (LOW).",
+    sections: [
+      {title: "Boolean Algebra & Logic Gates", content: "Logic gates are building blocks. AND, OR, NOT, NAND, NOR, XOR, XNOR. NAND and NOR are universal gates because any boolean expression can be implemented using only them. De Morgan's Theorems: (A+B)' = A'B' and (AB)' = A'+B'."},
+      {title: "Combinational Circuits", content: "Circuits whose output depends only on the current inputs. Examples: Adders (Half/Full), Subtractors, Multiplexers (MUX), Decoders, Encoders. A Multiplexer is a data selector."}
+    ]
+  },
+  'Analog Electronics': {
+    intro: "Analog Electronics handles continuously variable signals. Key components include diodes, BJTs, MOSFETs, and Operational Amplifiers.",
+    sections: [
+      {title: "MOSFET Operating Principles", content: "MOSFET stands for Metal-Oxide-Semiconductor Field-Effect Transistor. It operates in three regions: Cutoff (Vgs < Vth), Triode/Linear (Vds < Vgs - Vth), and Saturation (Vds >= Vgs - Vth). ID in saturation is (1/2) * un * Cox * (W/L) * (Vgs - Vth)^2."},
+      {title: "Operational Amplifiers (Op-Amps)", content: "Ideal op-amp characteristics: Infinite input impedance, zero output impedance, infinite open-loop gain, infinite bandwidth, and zero offset voltage. Golden Rules: 1. No current enters the inputs. 2. Inputs are at virtual short in negative feedback."}
+    ]
+  },
+  'Communication Systems': {
+    intro: "Communication systems transmit information from source to destination. Key processes include modulation, transmission, and demodulation.",
+    sections: [
+      {title: "Modulation Techniques", content: "Amplitude Modulation (AM) varies carrier amplitude. Frequency Modulation (FM) varies carrier frequency. Phase Modulation (PM) varies carrier phase. FM is less susceptible to noise than AM."},
+      {title: "Shannon Capacity Theorem", content: "Gives the theoretical limit of maximum error-free data rate over a noisy channel: C = B * log2(1 + S/N) bps. B is bandwidth in Hz, S/N is Signal-to-Noise ratio."}
+    ]
+  },
+  'Network Theory': {
+    intro: "Network Theory provides mathematical techniques to analyze circuits containing sources, resistors, capacitors, and inductors.",
+    sections: [
+      {title: "Ohm's Law & Kirchhoff's Laws", content: "Ohm's Law: V = I * R. Kirchhoff's Current Law (KCL): Sum of currents entering a node is zero. Kirchhoff's Voltage Law (KVL): Sum of voltages around a loop is zero."},
+      {title: "Thevenin & Norton Theorems", content: "Thevenin: Any linear circuit can be replaced by Voc in series with Rth. Norton: Any linear circuit can be replaced by Isc in parallel with Rn. Max Power Transfer: Load resistance RL must equal source resistance Rth to receive maximum power. Pmax = Vth^2 / (4*Rth)."}
+    ]
+  }
+};
+
+function getNoteContent(title, subject) {
+  const cleanSubject = Object.keys(MOCK_NOTES_DATABASE).find(k => subject.includes(k) || title.includes(k)) || 'Network Theory';
+  const data = MOCK_NOTES_DATABASE[cleanSubject];
+  let markdown = `# ${title}\n\n`;
+  markdown += `Subject: ${cleanSubject}\n`;
+  markdown += `Generated by ECE Learning Portal\n\n`;
+  markdown += `## Introduction\n${data.intro}\n\n`;
+  data.sections.forEach(s => {
+    markdown += `## ${s.title}\n${s.content}\n\n`;
+  });
+  markdown += `## Formulas & Key Takeaways\n`;
+  markdown += `- Always double-check units (V, mA, Kohms)\n`;
+  markdown += `- Refer to the Virtual Formula Simulator in the library to verify numerical answers!\n`;
+  return markdown;
+}
+
+function previewNote(title, subject) {
+  const contentText = getNoteContent(title, subject);
+  const formatted = contentText.replace(/\n/g, '<br/>').replace(/# (.*?)(<br\/>)/g, '<h3>$1</h3>').replace(/## (.*?)(<br\/>)/g, '<h4 style="margin-top:16px;color:var(--accent)">$1</h4>');
+  
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">\uD83D\uDCC4 PDF Preview: ${title}</div>
+      <button class="modal-close" onclick="closeModal()">\u2715</button>
+    </div>
+    <div style="background:var(--bg-secondary); border: 1.5px solid var(--border); padding: 20px; border-radius: 12px; max-height: 400px; overflow-y: auto; font-family: 'Inter', sans-serif; line-height: 1.6; font-size:0.9rem;">
+      ${formatted}
+    </div>
+    <div style="margin-top: 20px; display:flex; gap:10px; justify-content: flex-end;">
+      <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+      <button class="btn btn-primary" onclick="downloadNote('${title}', '${subject}')">\u2B07 Download PDF/TXT</button>
+    </div>
+  `, '650px');
+}
+
+function downloadNote(title, subject) {
+  const text = getNoteContent(title, subject);
+  const blob = new Blob([text], {type: 'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = title.replace(/\s+/g, '_') + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast(`\u2705 Downloaded ${title} successfully!`, 'success');
+}
+
+/* ============================================================
+   AI TUTOR
+   ============================================================ */
+let aiPendingQuestion = '';
+function openAIWithQuestion(q) {
+  aiPendingQuestion = q;
+  navigateTo('ai-tutor');
+}
+
+const ECE_KNOWLEDGE = {
+  'ohms': '**Ohm\'s Law**\n\nThe current through a conductor between two points is directly proportional to the voltage across the two points:\n\nV = I · R\n\nWhere:\n- V = Voltage (Volts)\n- I = Current (Amperes)\n- R = Resistance (Ohms)\n\n**Ohm\'s Law Triangle:**\n- V = I · R\n- I = V / R\n- R = V / I',
+  'kirch': '**Kirchhoff\'s Laws**\n\n**1. Kirchhoff\'s Current Law (KCL):**\nThe algebraic sum of currents entering a node is zero. This is based on conservation of charge.\nΣ I_in = Σ I_out\n\n**2. Kirchhoff\'s Voltage Law (KVL):**\nThe algebraic sum of voltages around any closed loop is zero. This is based on conservation of energy.\nΣ V = 0',
+  'super': '**Superposition Theorem**\n\nIn a linear bilateral network containing multiple independent sources, the response (current or voltage) in any branch is equal to the algebraic sum of responses caused by each source acting alone.\n\n**Steps:**\n1. Deactivate all independent sources except one:\n   - Short-circuit voltage sources.\n   - Open-circuit current sources.\n2. Find the response due to the active source.\n3. Repeat for all sources.\n4. Sum up the results.',
+  'thev': '**Thevenin\'s Theorem**\n\nAny linear two-terminal circuit containing voltage/current sources and resistances can be replaced by an equivalent circuit containing a single voltage source (Vth) in series with a single resistor (Rth).\n\n- **Vth (Thevenin Voltage):** Open-circuit voltage across terminals.\n- **Rth (Thevenin Resistance):** Input resistance at terminals with sources deactivated.\n\nLoad Current: I_L = Vth / (Rth + R_L)',
+  'nort': '**Norton\'s Theorem**\n\nAny linear two-terminal circuit can be replaced by an equivalent circuit consisting of a single current source (In) in parallel with a single resistor (Rn).\n\n- **In (Norton Current):** Short-circuit current across terminals.\n- **Rn (Norton Resistance):** Equal to Thevenin resistance (Rth).\n\nLoad Current: I_L = In · Rn / (Rn + R_L)\n\n**Conversion:** Vth = In · Rth',
+  'fourier': 'The **Fourier Transform** converts a time-domain signal x(t) into frequency-domain X(f):\n\nX(f) = ∫ x(t)·e^(-j2πft) dt\n\nUse for steady-state frequency analysis.',
+  'laplace': 'The **Laplace Transform** is defined as:\n\nL{f(t)} = F(s) = ∫ f(t)·e^(-st) dt\n\nIncludes complex frequency s = σ + jω. Ideal for transient analysis and control systems.',
+  'mosfet': '**MOSFET (Metal-Oxide-Semiconductor Field-Effect Transistor)**\n\nRegions:\n1. Cutoff: VGS < VTH (ID = 0)\n2. Linear: VDS < VGS - VTH (ID = u Cox W/L [(VGS-VTH)VDS - VDS^2/2])\n3. Saturation: VDS >= VGS - VTH (ID = 1/2 u Cox W/L (VGS - VTH)^2)',
+  'default': `I'm your ECE AI Tutor! I can help you with:\n\n- Ohm's Law, KVL, KCL, Thevenin, Norton, Superposition\n- Digital gates, flip-flops, CMOS, VLSI design\n- Fourier, Laplace, Z-transforms\n- Microprocessors 8085/8086, assembly programming`
+};
+
+function getAIResponse(question) {
+  const q = question.toLowerCase();
+  for (const [key, response] of Object.entries(ECE_KNOWLEDGE)) {
+    if (q.includes(key)) return response;
+  }
+  return ECE_KNOWLEDGE.default;
+}
+
+const SUGGESTED_QUESTIONS = [
+  'Explain Ohms Law', 'Kirchhoffs Laws (KVL/KCL)', 'Superposition Theorem',
+  'Thevenins Theorem', 'Nortons Theorem', 'CMOS Inverter details'
+];
+
+function renderAITutor() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="ai-layout">
+      <div class="ai-sidebar">
+        <div class="ai-sidebar-header">
+          <button class="btn btn-primary w-full btn-sm" onclick="newAIChat()" style="justify-content:center;">+ New Chat</button>
+        </div>
+        <div class="chat-history-list" id="chat-history-list">
+          <div class="chat-history-item active">
+            <div class="chat-history-title">Current Session</div>
+            <div class="chat-history-time">Just now</div>
+          </div>
+        </div>
+      </div>
+      <div class="ai-main">
+        <div class="ai-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="ai-avatar">\uD83E\uDD16</div>
+            <div>
+              <div style="font-weight:700">ECE AI Tutor</div>
+              <div style="font-size:0.75rem;color:var(--success);">● Online — Ready to help</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-icon" title="Clear chat" onclick="clearAIChat()">\uD83D\uDDD1</button>
+          </div>
+        </div>
+        <div class="ai-messages" id="ai-messages">
+          <div class="msg">
+            <div class="msg-avatar ai">\uD83E\uDD16</div>
+            <div class="msg-bubble ai" id="welcome-msg">
+              Welcome! Ask me any questions about ECE: Ohm's Law, Kirchhoff's Laws, Thevenin equivalent circuits, or Superposition.
+            </div>
+          </div>
+        </div>
+        <div class="ai-input-area">
+          <div class="suggested-questions" id="suggested-qs">
+            ${SUGGESTED_QUESTIONS.map(q=>`<span class="suggested-q" onclick="sendAIMessage('${q}')">${q}</span>`).join('')}
+          </div>
+          <div class="ai-input-row">
+            <textarea class="ai-textarea" id="ai-input" placeholder="Ask any ECE question... (Press Enter)" onkeydown="handleAIKey(event)"></textarea>
+            <button class="ai-send-btn" onclick="sendAIMessageFromInput()">➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  if (aiPendingQuestion) {
+    sendAIMessage(aiPendingQuestion);
+    aiPendingQuestion = '';
+  }
+}
+
+function handleAIKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendAIMessageFromInput();
+  }
+}
+
+function sendAIMessageFromInput() {
+  const inp = document.getElementById('ai-input');
+  const q = inp?.value.trim();
+  if (!q) return;
+  inp.value = '';
+  sendAIMessage(q);
+}
+
+let msgCounter = 0;
+function sendAIMessage(question) {
+  const msgs = document.getElementById('ai-messages');
+  if (!msgs) return;
+  msgCounter++;
+  msgs.innerHTML += `
+    <div class="msg user">
+      <div class="msg-avatar user">${APP.currentUser.avatar}</div>
+      <div class="msg-bubble user">${escapeHtml(question)}</div>
+    </div>`;
+
+  const tid = 'typing-'+msgCounter;
+  msgs.innerHTML += `
+    <div class="msg" id="${tid}">
+      <div class="msg-avatar ai">\uD83E\uDD16</div>
+      <div class="msg-bubble ai"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>
+    </div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(()=>{
+    const typingEl = document.getElementById(tid);
+    if (typingEl) typingEl.remove();
+    const response = getAIResponse(question);
+    const formatted = formatAIResponse(response);
+    msgs.innerHTML += `
+      <div class="msg">
+        <div class="msg-avatar ai">\uD83E\uDD16</div>
+        <div class="msg-bubble ai">${formatted}</div>
+      </div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1000);
+}
+
+function formatAIResponse(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\n/g, '<br/>');
+}
+
+function newAIChat() {
+  document.getElementById('ai-messages').innerHTML = `<div class="msg"><div class="msg-avatar ai">\uD83E\uDD16</div><div class="msg-bubble ai">New chat session. How can I help you?</div></div>`;
+}
+function clearAIChat() { newAIChat(); }
+function escapeHtml(str) { return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* ============================================================
+   VIDEO LIBRARY
+   ============================================================ */
+let customVideosList = JSON.parse(localStorage.getItem('ece_custom_videos') || '[]');
+
+function getFullVideoList() {
+  return [...ALL_VIDEOS, ...customVideosList];
+}
+
+function renderVideoLibrary() {
+  const content = document.getElementById('app-page-content');
+  const videos = getFullVideoList();
+  
+  content.innerHTML = `
+    <div class="section-header">
+      <div class="section-h-title">\uD83D\uDCFC Video Lectures</div>
+      <button class="btn btn-primary btn-sm" onclick="showAddVideoModal()">+ Add Custom Video</button>
+    </div>
+    <div class="video-grid">
+      ${videos.map((v,i)=>`
+        <div class="video-card">
+          <div class="video-thumb">
+            <iframe src="${v.url}" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-info">
+            <div class="video-title">${v.title}</div>
+            <div class="video-meta">
+              <span>${v.channel || 'ECE Portal'}</span>
+              <span class="video-duration">${v.dur || 'N/A'}</span>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <a href="${v.url.replace('/embed/', '/watch?v=')}" target="_blank" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">\uD83D\uDE80 Watch on YouTube</a>
+              <button class="btn btn-secondary btn-sm" onclick="toggleBookmark('video', '${v.title}', '${v.title}', '${v.url}')">${isBookmarked('video', v.title) ? '\uD83D\uDD16 Unsave' : '\uD83D\uDD16 Save'}</button>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function showAddVideoModal() {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">Add YouTube Video Lecture</div>
+      <button class="modal-close" onclick="closeModal()">\u2715</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="form-group">
+        <label class="form-label">Video Title</label>
+        <input type="text" class="form-input" id="new-vid-title" placeholder="e.g. Signals and Systems Introduction"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">YouTube Video URL</label>
+        <input type="text" class="form-input" id="new-vid-url" placeholder="e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ"/>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group">
+          <label class="form-label">Channel Name</label>
+          <input type="text" class="form-input" id="new-vid-channel" placeholder="e.g. Neso Academy"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Duration</label>
+          <input type="text" class="form-input" id="new-vid-dur" placeholder="e.g. 15:40"/>
+        </div>
+      </div>
+      <button class="btn btn-primary w-full mt-4" onclick="submitAddVideo()">Add to Library</button>
+    </div>
+  `);
+}
+
+function submitAddVideo() {
+  const title = document.getElementById('new-vid-title').value.trim();
+  let url = document.getElementById('new-vid-url').value.trim();
+  const channel = document.getElementById('new-vid-channel').value.trim();
+  const dur = document.getElementById('new-vid-dur').value.trim();
+
+  if (!title || !url) {
+    showToast('Title and URL are required', 'error');
+    return;
+  }
+
+  // Convert watch URL to embed URL
+  let embedUrl = url;
+  if (url.includes('watch?v=')) {
+    const videoId = url.split('v=')[1].split('&')[0];
+    embedUrl = `https://www.youtube.com/embed/${videoId}`;
+  } else if (url.includes('youtu.be/')) {
+    const videoId = url.split('youtu.be/')[1].split('?')[0];
+    embedUrl = `https://www.youtube.com/embed/${videoId}`;
+  }
+
+  customVideosList.push({ title, url: embedUrl, channel, dur });
+  localStorage.setItem('ece_custom_videos', JSON.stringify(customVideosList));
+  closeModal();
+  renderVideoLibrary();
+  showToast('Video added to library!', 'success');
+}
+
+/* ============================================================
+   NOTES
+   ============================================================ */
+const NOTES_DATA = [
+  {title:'Digital Electronics Notes',subject:'Digital Electronics',size:'3.2 MB',pages:120},
+  {title:'Analog Electronics Handbook',subject:'Analog Electronics',size:'4.1 MB',pages:156},
+  {title:'Communication Systems Notes',subject:'Communication Systems',size:'2.8 MB',pages:98},
+  {title:'Network Theory & Theorems Notes',subject:'Network Theory',size:'3.5 MB',pages:144},
+];
+
+function renderNotes() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header">
+      <div class="section-h-title">\uD83D\uDDC4 Notes & PDFs</div>
+    </div>
+    <div class="notes-grid">
+      ${NOTES_DATA.map(n=>`
+        <div class="note-card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="note-icon" style="background:#3b82f620;color:#3b82f6">\uD83D\uDDC4</div>
+            <div>
+              <div class="note-title">${n.title}</div>
+              <div class="note-meta">PDF • ${n.size} • ${n.pages} pages</div>
+            </div>
+          </div>
+          <span class="badge badge-blue">${n.subject}</span>
+          <div class="note-actions">
+            <button class="btn btn-primary btn-sm" onclick="downloadNote('${n.title}', '${n.subject}')">\u2B07 Download</button>
+            <button class="btn btn-secondary btn-sm" onclick="toggleBookmark('note', '${n.subject} - ${n.title}', '${n.title}', '${n.subject}')">${isBookmarked('note', n.subject + ' - ' + n.title) ? '\uD83D\uDD16 Saved' : '\uD83D\uDD16 Save'}</button>
+            <button class="btn btn-secondary btn-sm" onclick="previewNote('${n.title}', '${n.subject}')">\uD83D\uDC41 Preview</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ============================================================
+   RESOURCES
+   ============================================================ */
+function renderResources() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header">
+      <div class="section-h-title">\uD83D\uDCE6 Learning Resources</div>
+    </div>
+    <div class="resource-grid">
+      ${[
+        {title:'GATE ECE Preparation Pack',sub:'Complete study syllabus with question set',type:'Study Pack',subject:'GATE Exam'},
+        {title:'Standard ECE Laboratory Manual',sub:'Lab reports & circuit assembly guidelines',type:'Manual',subject:'Lab Practicals'},
+        {title:'ECE Final Year Project Reports',sub:'Microcontroller & VLSI project layouts',type:'Report',subject:'Projects'},
+        {title:'Technical Placement Interview Q&A',sub:'Ohms law, KVL, KCL, BJT & MOSFET theory',type:'Q&A Guide',subject:'Placement'},
+      ].map((r,i)=>`
+        <div class="resource-card">
+          <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">${r.title}</div>
+          <div class="text-muted text-xs mb-4">${r.sub}</div>
+          <span class="badge badge-blue" style="margin-bottom:12px;">${r.subject}</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center;" onclick="downloadNote('${r.title}', '${r.subject}')">\u2B07 Download</button>
+            <button class="btn btn-secondary btn-sm" onclick="previewNote('${r.title}', '${r.subject}')">\uD83D\uDC41 Preview</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ============================================================
+   BOOKMARKS PAGE
+   ============================================================ */
+function renderBookmarks() {
+  const content = document.getElementById('app-page-content');
+  if (APP.bookmarks.length === 0) {
+    content.innerHTML = `
+      <div class="section-header"><div class="section-h-title">\uD83D\uDD16 Bookmarks</div></div>
+      <div class="card text-center p-6">
+        <div style="font-size:3rem; margin-bottom: 12px;">\uD83D\uDD16</div>
+        <h3>No Saved Bookmarks</h3>
+        <p class="text-muted mt-2">Go to subjects, notes, or videos tabs and bookmark lectures or files to view them here.</p>
+      </div>
+    `;
+    return;
+  }
+
+  content.innerHTML = `
+    <div class="section-header">
+      <div class="section-h-title">\uD83D\uDD16 Bookmarks</div>
+      <button class="btn btn-danger btn-sm" onclick="clearAllBookmarks()">Clear All Bookmarks</button>
+    </div>
+    <div class="resource-grid">
+      ${APP.bookmarks.map((b,i)=>`
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom: 8px;">
+            <span class="badge badge-purple">${b.type.toUpperCase()}</span>
+            <button style="background:none; border:none; cursor:pointer; color:var(--danger);" onclick="toggleBookmark('${b.type}', '${b.id}', '${b.title}', '${b.urlOrMeta}')">\u2715</button>
+          </div>
+          <div style="font-weight:700; font-size: 0.95rem; margin-bottom: 12px;">${b.title}</div>
+          <div class="text-muted text-xs mb-4">Saved on: ${b.date || 'N/A'}</div>
+          
+          ${b.type === 'note' ? `
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary btn-sm" style="flex:1; justify-content:center;" onclick="previewNote('${b.title}', '${b.urlOrMeta}')">\uD83D\uDC41 Preview</button>
+              <button class="btn btn-secondary btn-sm" onclick="downloadNote('${b.title}', '${b.urlOrMeta}')">\u2B07</button>
+            </div>
+          ` : `
+            <div>
+              <button class="btn btn-primary btn-sm w-full" style="justify-content:center;" onclick="openVideoModal('${b.title}', '${b.urlOrMeta}')">\uD83D\uDCFC Play Video</button>
+            </div>
+          `}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function openVideoModal(title, url) {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">${title}</div>
+      <button class="modal-close" onclick="closeModal()">\u2715</button>
+    </div>
+    <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px;">
+      <iframe src="${url}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen></iframe>
+    </div>
+    <div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end;">
+      <a href="${url.replace('/embed/', '/watch?v=')}" target="_blank" class="btn btn-primary">\uD83D\uDE80 Watch on YouTube</a>
+      <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+    </div>
+  `);
+}
+
+function clearAllBookmarks() {
+  APP.bookmarks = [];
+  localStorage.setItem('ece_bookmarks', JSON.stringify([]));
+  renderBookmarks();
+  showToast('Cleared all bookmarks', 'info');
+}
+
+/* ============================================================
+   PROGRESS TRACKER & INTERACTIVE SYLLABUS
+   ============================================================ */
+function renderProgress() {
+  const content = document.getElementById('app-page-content');
+  const u = APP.currentUser;
+  
+  // Calculate stats
+  const totalStudyHours = APP.studyLogs.reduce((acc, curr) => acc + parseFloat(curr.hours), 0) + u.studyHours;
+  const completedSubjectsCount = SUBJECTS.filter(s => getSubjectProgressVal(s.id) === 100).length;
+
+  content.innerHTML = `
+    <div class="section-header"><div class="section-h-title">\uD83D\uDCCA Learning Progress Tracker</div></div>
+    
+    <div class="progress-stats-grid">
+      <div class="stat-card" onclick="showLogStudyModal()">
+        <div class="stat-icon" style="background:#3b82f620">\u23F1\uFE0F</div>
+        <div>
+          <div class="stat-value">${totalStudyHours} Hours</div>
+          <div class="stat-label">Total Time Studied (Click to Log)</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#10b98120">\uD83C\uDF93</div>
+        <div>
+          <div class="stat-value">${completedSubjectsCount} / 10</div>
+          <div class="stat-label">Subjects Completed (100%)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Syllabus Checklist -->
+      <div class="card">
+        <h4 class="mb-4">\uD83D\uDCDD Interactive Syllabus Checklist</h4>
+        <p class="text-muted text-xs mb-4">Select a subject below and tick off the units you have completed to dynamically recalculate your progress.</p>
+        
+        <div class="form-group mb-4">
+          <label class="form-label">Choose Subject to Edit Checklist</label>
+          <select class="form-input" id="progress-subj-select" onchange="renderSyllabusChecklist()">
+            ${SUBJECTS.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+          </select>
+        </div>
+
+        <div id="checklist-units-container" class="progress-unit-checklist">
+          <!-- checklists dynamically generated here -->
+        </div>
+      </div>
+
+      <!-- Log Study hours -->
+      <div>
+        <div class="card mb-4">
+          <h4 class="mb-4">\uD83D\uDCDD Log New Study Session</h4>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="form-group">
+              <label class="form-label">Duration (Hours)</label>
+              <input type="number" step="0.5" class="form-input" id="log-study-hours" value="1.5"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">What did you study?</label>
+              <input type="text" class="form-input" id="log-study-notes" placeholder="e.g. Digital Logic circuits & K-maps"/>
+            </div>
+            <button class="btn btn-primary w-full" onclick="submitStudyLog()">Log Session \u2714</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 class="mb-4">\uD83D\uDCDD Study History Logs</h4>
+          <div id="study-logs-history" style="max-height: 200px; overflow-y:auto; font-size:0.85rem;">
+            ${APP.studyLogs.map(l => `
+              <div style="padding:8px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between;">
+                <div><strong>${l.date}:</strong> ${l.notes}</div>
+                <div style="color:var(--accent); font-weight:700;">+${l.hours}h</div>
+              </div>
+            `).reverse().join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  renderSyllabusChecklist();
+}
+
+function renderSyllabusChecklist() {
+  const subjId = document.getElementById('progress-subj-select').value;
+  const container = document.getElementById('checklist-units-container');
+  const s = SUBJECTS.find(sub => sub.id === subjId);
+  if (!s || !container) return;
+
+  const completedList = APP.subjectProgress[subjId] || [];
+
+  container.innerHTML = s.units.map((unit, idx) => `
+    <div class="progress-unit-item">
+      <input type="checkbox" id="chk-${subjId}-${idx}" style="transform: scale(1.2); cursor:pointer;" ${completedList[idx] ? 'checked' : ''} onchange="toggleUnitCompletion('${subjId}', ${idx})"/>
+      <label for="chk-${subjId}-${idx}" style="cursor:pointer; font-size:0.88rem; user-select:none;">
+        <strong>Unit ${idx+1}:</strong> ${unit}
+      </label>
+    </div>
+  `).join('');
+}
+
+function toggleUnitCompletion(subjId, unitIdx) {
+  if (!APP.subjectProgress[subjId]) {
+    APP.subjectProgress[subjId] = [];
+  }
+  const isChecked = document.getElementById(`chk-${subjId}-${unitIdx}`).checked;
+  APP.subjectProgress[subjId][unitIdx] = isChecked;
+
+  localStorage.setItem('ece_subject_progress', JSON.stringify(APP.subjectProgress));
+  showToast(`Updated progress checklist!`, 'success');
+}
+
+function showLogStudyModal() {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">Log Study Session</div>
+      <button class="modal-close" onclick="closeModal()">\u2715</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="form-group">
+        <label class="form-label">Select Session Date</label>
+        <input type="date" class="form-input" id="log-modal-date" value="${new Date().toISOString().split('T')[0]}"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Duration (Hours)</label>
+        <input type="number" step="0.5" class="form-input" id="log-modal-hours" value="2"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <input type="text" class="form-input" id="log-modal-notes" placeholder="What did you work on?"/>
+      </div>
+      <button class="btn btn-primary w-full mt-4" onclick="submitStudyLogFromModal()">Save Log</button>
+    </div>
+  `);
+}
+
+function submitStudyLog() {
+  const hours = parseFloat(document.getElementById('log-study-hours').value);
+  const notes = document.getElementById('log-study-notes').value.trim();
+  if (isNaN(hours) || hours <= 0 || !notes) {
+    showToast('Please enter valid study hours and topic notes', 'error');
+    return;
+  }
+  const date = new Date().toISOString().split('T')[0];
+  APP.studyLogs.push({date, hours, notes});
+  localStorage.setItem('ece_study_logs', JSON.stringify(APP.studyLogs));
+  
+  // Clear input
+  document.getElementById('log-study-hours').value = '1.5';
+  document.getElementById('log-study-notes').value = '';
+
+  navigateTo('progress');
+  showToast('Study session logged successfully!', 'success');
+}
+
+function submitStudyLogFromModal() {
+  const date = document.getElementById('log-modal-date').value;
+  const hours = parseFloat(document.getElementById('log-modal-hours').value);
+  const notes = document.getElementById('log-modal-notes').value.trim();
+
+  if (isNaN(hours) || hours <= 0 || !notes || !date) {
+    showToast('Please enter valid inputs', 'error');
+    return;
+  }
+
+  APP.studyLogs.push({date, hours, notes});
+  localStorage.setItem('ece_study_logs', JSON.stringify(APP.studyLogs));
+  closeModal();
+  navigateTo('progress');
+  showToast('Session logged successfully!', 'success');
+}
+
+/* ============================================================
+   FORMULA LIBRARY & CIRCUIT SVG DIAGRAMS
+   ============================================================ */
+const ECE_CIRCUITS_SVGS = {
+  ohms: `
+    <svg viewBox="0 0 200 120" width="100%" height="80" style="display:block; margin: 10px auto;">
+      <!-- DC battery source -->
+      <line x1="40" y1="45" x2="40" y2="75" stroke="var(--accent)" stroke-width="3"/>
+      <line x1="30" y1="52" x2="30" y2="68" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="22" y="42" fill="var(--text-primary)" font-size="9" font-weight="700">V</text>
+      <!-- circuit wires -->
+      <line x1="40" y1="45" x2="40" y2="20" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <line x1="40" y1="20" x2="140" y2="20" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <line x1="40" y1="75" x2="40" y2="100" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <line x1="40" y1="100" x2="140" y2="100" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <!-- Resistor symbol -->
+      <path d="M 140 20 L 140 45 L 132 50 L 148 55 L 132 60 L 148 65 L 132 70 L 148 75 L 140 80 L 140 100" fill="none" stroke="var(--accent2)" stroke-width="2"/>
+      <text x="156" y="64" fill="var(--text-primary)" font-size="9" font-weight="700">R</text>
+      <!-- Current Arrow -->
+      <line x1="80" y1="15" x2="100" y2="15" stroke="var(--success)" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="88" y="10" fill="var(--success)" font-size="9" font-weight="700">I</text>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--success)"/>
+        </marker>
+      </defs>
+    </svg>
+  `,
+  kcl: `
+    <svg viewBox="0 0 200 120" width="100%" height="80" style="display:block; margin:10px auto;">
+      <!-- Central Node -->
+      <circle cx="100" cy="60" r="6" fill="var(--accent)"/>
+      <!-- Currents lines -->
+      <line x1="30" y1="30" x2="95" y2="57" stroke="var(--text-secondary)" stroke-width="2" marker-end="url(#kcl-arrow)"/>
+      <text x="20" y="24" fill="var(--success)" font-size="9" font-weight="700">I1</text>
+      
+      <line x1="30" y1="90" x2="95" y2="63" stroke="var(--text-secondary)" stroke-width="2" marker-end="url(#kcl-arrow)"/>
+      <text x="20" y="100" fill="var(--success)" font-size="9" font-weight="700">I2</text>
+      
+      <line x1="105" y1="57" x2="170" y2="30" stroke="var(--text-secondary)" stroke-width="2" marker-end="url(#kcl-arrow)"/>
+      <text x="175" y="24" fill="var(--danger)" font-size="9" font-weight="700">I3</text>
+      
+      <line x1="105" y1="63" x2="170" y2="90" stroke="var(--text-secondary)" stroke-width="2" marker-end="url(#kcl-arrow)"/>
+      <text x="175" y="100" fill="var(--danger)" font-size="9" font-weight="700">I4</text>
+      
+      <defs>
+        <marker id="kcl-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+    </svg>
+  `,
+  thevenin: `
+    <svg viewBox="0 0 220 120" width="100%" height="80" style="display:block; margin:10px auto;">
+      <!-- Source Vth -->
+      <circle cx="40" cy="60" r="16" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <line x1="40" y1="50" x2="40" y2="70" stroke="var(--accent)" stroke-width="2"/>
+      <line x1="33" y1="57" x2="47" y2="57" stroke="var(--accent)" stroke-width="2"/>
+      <text x="14" y="64" fill="var(--text-primary)" font-size="9" font-weight="700">Vth</text>
+      <!-- circuit loops -->
+      <line x1="40" y1="44" x2="40" y2="20" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <line x1="40" y1="76" x2="40" y2="100" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <line x1="40" y1="100" x2="180" y2="100" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <!-- Resistor Rth -->
+      <path d="M 40 20 L 70 20 L 75 12 L 80 28 L 85 12 L 90 28 L 95 12 L 100 28 L 105 20 L 130 20" fill="none" stroke="var(--accent2)" stroke-width="2"/>
+      <text x="80" y="40" fill="var(--text-primary)" font-size="9" font-weight="700">Rth</text>
+      <!-- Terminals -->
+      <circle cx="140" cy="20" r="3" fill="var(--warning)"/>
+      <circle cx="140" cy="100" r="3" fill="var(--warning)"/>
+      <text x="138" y="10" fill="var(--warning)" font-size="8">A</text>
+      <text x="138" y="112" fill="warning" font-size="8">B</text>
+      <!-- Load RL -->
+      <path d="M 140 20 L 180 20 L 180 40 L 172 45 L 188 50 L 172 55 L 188 60 L 172 65 L 188 70 L 180 75 L 180 100" fill="none" stroke="var(--accent3)" stroke-width="2"/>
+      <text x="194" y="60" fill="var(--text-primary)" font-size="9" font-weight="700">RL</text>
+    </svg>
+  `,
+  norton: `
+    <svg viewBox="0 0 220 120" width="100%" height="80" style="display:block; margin:10px auto;">
+      <!-- Current source In -->
+      <circle cx="40" cy="60" r="16" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <line x1="40" y1="48" x2="40" y2="72" stroke="var(--accent)" stroke-width="2" marker-end="url(#n-arrow)"/>
+      <text x="12" y="64" fill="var(--text-primary)" font-size="9" font-weight="700">In</text>
+      <!-- Parallel circuit wires -->
+      <line x1="40" y1="44" x2="40" y2="20" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <line x1="40" y1="76" x2="40" y2="100" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <line x1="40" y1="20" x2="180" y2="20" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <line x1="40" y1="100" x2="180" y2="100" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <!-- Norton Resistor Rn -->
+      <line x1="110" y1="20" x2="110" y2="40" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <path d="M 110 40 L 102 45 L 118 50 L 102 55 L 118 60 L 102 65 L 118 70 L 110 75 L 110 100" fill="none" stroke="var(--accent2)" stroke-width="2"/>
+      <text x="122" y="60" fill="var(--text-primary)" font-size="9" font-weight="700">Rn</text>
+      <!-- terminals -->
+      <circle cx="150" cy="20" r="3" fill="var(--warning)"/>
+      <circle cx="150" cy="100" r="3" fill="var(--warning)"/>
+      <!-- Load RL -->
+      <line x1="180" y1="20" x2="180" y2="40" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <path d="M 180 40 L 172 45 L 188 50 L 172 55 L 188 60 L 172 65 L 188 70 L 180 75 L 180 100" fill="none" stroke="var(--accent3)" stroke-width="2"/>
+      <text x="192" y="60" fill="var(--text-primary)" font-size="9" font-weight="700">RL</text>
+      <defs>
+        <marker id="n-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+    </svg>
+  `
+};
+
+function renderFormulaLibrary() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header">
+      <div class="section-h-title">\uD83D\uDCEE Formula Library & Simulator</div>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-formula-list')">\uD83D\uDCD6 Formula Sheets</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-simulator')">\uD83D\uDCFC Virtual Simulator</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-calculator')">\uD83D\uDCCA Scientific Calculator</button>
+    </div>
+    
+    <div id="tab-formula-list" class="tab-panel active">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;">
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:8px;">Ohm's Law</div>
+          ${ECE_CIRCUITS_SVGS.ohms}
+          <div style="background:var(--bg-primary);padding:10px;font-family:monospace;color:var(--accent);border-radius:8px;text-align:center;">V = I · R</div>
+          <p class="text-xs text-muted mt-2">V (Voltage) = Current (I) multiplied by Resistance (R).</p>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:8px;">Kirchhoff's Current Law (KCL)</div>
+          ${ECE_CIRCUITS_SVGS.kcl}
+          <div style="background:var(--bg-primary);padding:10px;font-family:monospace;color:var(--accent);border-radius:8px;text-align:center;">Σ I_in = Σ I_out</div>
+          <p class="text-xs text-muted mt-2">Total current entering a circuit node equals the total current leaving.</p>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:8px;">Thevenin's Equivalent Circuit</div>
+          ${ECE_CIRCUITS_SVGS.thevenin}
+          <div style="background:var(--bg-primary);padding:10px;font-family:monospace;color:var(--accent);border-radius:8px;text-align:center;">I_L = Vth / (Rth + RL)</div>
+          <p class="text-xs text-muted mt-2">Any linear two-terminal circuit can be simplified to a voltage source Vth in series with resistance Rth.</p>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:8px;">Norton's Equivalent Circuit</div>
+          ${ECE_CIRCUITS_SVGS.norton}
+          <div style="background:var(--bg-primary);padding:10px;font-family:monospace;color:var(--accent);border-radius:8px;text-align:center;">I_L = In · Rn / (Rn + RL)</div>
+          <p class="text-xs text-muted mt-2">Any linear circuit can be reduced to a current source In in parallel with resistance Rn.</p>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:8px;">Maximum Power Transfer</div>
+          <div style="background:var(--bg-primary);padding:10px;font-family:monospace;color:var(--accent);border-radius:8px;text-align:center;">Pmax = Vth² / (4 · Rth)</div>
+          <p class="text-xs text-muted mt-2">Maximum power transfer occurs when the load resistance (RL) equals the internal source resistance (Rth).</p>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:8px;">AC Resonant Frequency</div>
+          <div style="background:var(--bg-primary);padding:10px;font-family:monospace;color:var(--accent);border-radius:8px;text-align:center;">fr = 1 / (2π · √(L · C))</div>
+          <p class="text-xs text-muted mt-2">The frequency at which capacitive reactance equals inductive reactance in an LC circuit.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-simulator" class="tab-panel">
+      <div style="max-width:600px; margin:0 auto;" class="card">
+        <h4 class="mb-4">ECE Virtual Formula Simulator</h4>
+        <div class="form-group mb-4">
+          <label class="form-label">Select Theorem / Formula</label>
+          <select class="form-input" id="sim-type" onchange="updateSimForm()">
+            <option value="ohms">Ohm's Law (V = I * R)</option>
+            <option value="voltage-divider">Voltage Divider rule</option>
+            <option value="current-divider">Current Divider rule</option>
+            <option value="thevenin">Thevenin equivalent circuit</option>
+            <option value="max-power">Maximum Power Transfer Theorem</option>
+            <option value="ac-resonance">AC Resonant Frequency</option>
+          </select>
+        </div>
+        <div id="sim-inputs" style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
+          <!-- dynamic inputs -->
+        </div>
+        <button class="btn btn-primary w-full" style="justify-content:center;" onclick="calculateSimulation()">Calculate ✓</button>
+        <div id="sim-results" style="margin-top:20px; background:var(--bg-secondary); padding:16px; border-radius:10px; display:none;">
+          <!-- dynamic results -->
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-calculator" class="tab-panel">
+      <div style="max-width:460px; margin:0 auto;" class="card">
+        <h4 class="mb-4 text-center">ECE Scientific Calculator</h4>
+        <div class="calc-display-wrap">
+          <div class="calc-expr" id="calc-expr-display"></div>
+          <div class="calc-val" id="calc-val-display">0</div>
+        </div>
+        <div class="calc-container">
+          <button class="calc-btn clear" onclick="pressCalc('C')">C</button>
+          <button class="calc-btn op" onclick="pressCalc('(')">(</button>
+          <button class="calc-btn op" onclick="pressCalc(')')">)</button>
+          <button class="calc-btn op" onclick="pressCalc('Back')">&#9003;</button>
+          <button class="calc-btn op" onclick="pressCalc('/')">/</button>
+
+          <button class="calc-btn op" onclick="pressCalc('sin')">sin</button>
+          <button class="calc-btn" onclick="pressCalc('7')">7</button>
+          <button class="calc-btn" onclick="pressCalc('8')">8</button>
+          <button class="calc-btn" onclick="pressCalc('9')">9</button>
+          <button class="calc-btn op" onclick="pressCalc('*')">*</button>
+
+          <button class="calc-btn op" onclick="pressCalc('cos')">cos</button>
+          <button class="calc-btn" onclick="pressCalc('4')">4</button>
+          <button class="calc-btn" onclick="pressCalc('5')">5</button>
+          <button class="calc-btn" onclick="pressCalc('6')">6</button>
+          <button class="calc-btn op" onclick="pressCalc('-')">-</button>
+
+          <button class="calc-btn op" onclick="pressCalc('tan')">tan</button>
+          <button class="calc-btn" onclick="pressCalc('1')">1</button>
+          <button class="calc-btn" onclick="pressCalc('2')">2</button>
+          <button class="calc-btn" onclick="pressCalc('3')">3</button>
+          <button class="calc-btn op" onclick="pressCalc('+')">+</button>
+
+          <button class="calc-btn op" onclick="pressCalc('log')">log</button>
+          <button class="calc-btn op" onclick="pressCalc('ln')">ln</button>
+          <button class="calc-btn" onclick="pressCalc('0')">0</button>
+          <button class="calc-btn" onclick="pressCalc('.')">.</button>
+          <button class="calc-btn op" onclick="pressCalc('^')">x^y</button>
+
+          <button class="calc-btn op" onclick="pressCalc('sqrt')">√</button>
+          <button class="calc-btn op" onclick="pressCalc('pi')">π</button>
+          <button class="calc-btn op" onclick="pressCalc('e')">e</button>
+          <button class="calc-btn op" onclick="pressCalc('MR')">MR</button>
+          <button class="calc-btn eq" style="grid-column: span 1;" onclick="pressCalc('=')">=</button>
+        </div>
+      </div>
+    </div>
+  `;
+  updateSimForm();
+}
+
+function updateSimForm() {
+  const type = document.getElementById('sim-type').value;
+  const inputs = document.getElementById('sim-inputs');
+  const results = document.getElementById('sim-results');
+  results.style.display = 'none';
+
+  if (type === 'ohms') {
+    inputs.innerHTML = `
+      <div class="form-group"><label class="form-label">Select What to Calculate</label>
+        <select class="form-input" id="ohms-calc" onchange="adjustOhmsInputs()"><option value="v">Voltage (V)</option><option value="i">Current (I)</option><option value="r">Resistance (R)</option></select>
+      </div>
+      <div id="ohms-fields"></div>
+    `;
+    adjustOhmsInputs();
+  } else if (type === 'voltage-divider') {
+    inputs.innerHTML = `
+      <div class="form-group"><label class="form-label">Input Source Voltage (Vin in Volts)</label><input type="number" class="form-input" id="vd-vin" value="12"/></div>
+      <div class="form-group"><label class="form-label">Resistor R1 (Ohms)</label><input type="number" class="form-input" id="vd-r1" value="100"/></div>
+      <div class="form-group"><label class="form-label">Resistor R2 (Ohms)</label><input type="number" class="form-input" id="vd-r2" value="200"/></div>
+    `;
+  } else if (type === 'current-divider') {
+    inputs.innerHTML = `
+      <div class="form-group"><label class="form-label">Input Total Current (Iin in Amps)</label><input type="number" class="form-input" id="cd-iin" value="3"/></div>
+      <div class="form-group"><label class="form-label">Parallel Resistor R1 (Ohms)</label><input type="number" class="form-input" id="cd-r1" value="10"/></div>
+      <div class="form-group"><label class="form-label">Parallel Resistor R2 (Ohms)</label><input type="number" class="form-input" id="cd-r2" value="20"/></div>
+    `;
+  } else if (type === 'thevenin') {
+    inputs.innerHTML = `
+      <div class="form-group"><label class="form-label">Thevenin Voltage (Vth in Volts)</label><input type="number" class="form-input" id="th-vth" value="10"/></div>
+      <div class="form-group"><label class="form-label">Thevenin Resistance (Rth in Ohms)</label><input type="number" class="form-input" id="th-rth" value="50"/></div>
+      <div class="form-group"><label class="form-label">Load Resistance (RL in Ohms)</label><input type="number" class="form-input" id="th-rl" value="150"/></div>
+    `;
+  } else if (type === 'max-power') {
+    inputs.innerHTML = `
+      <div class="form-group"><label class="form-label">Source / Thevenin Voltage (Vth in Volts)</label><input type="number" class="form-input" id="mp-vth" value="12"/></div>
+      <div class="form-group"><label class="form-label">Internal resistance (Rth in Ohms)</label><input type="number" class="form-input" id="mp-rth" value="100"/></div>
+    `;
+  } else if (type === 'ac-resonance') {
+    inputs.innerHTML = `
+      <div class="form-group"><label class="form-label">Inductance (L in Henries)</label><input type="number" class="form-input" id="ac-l" value="0.001" step="0.0001"/></div>
+      <div class="form-group"><label class="form-label">Capacitance (C in Farads)</label><input type="number" class="form-input" id="ac-c" value="0.000001" step="0.000001"/></div>
+    `;
+  }
+}
+
+function adjustOhmsInputs() {
+  const calc = document.getElementById('ohms-calc').value;
+  const fields = document.getElementById('ohms-fields');
+  if (calc === 'v') {
+    fields.innerHTML = `
+      <div class="form-group"><label class="form-label">Current (I in Amps)</label><input type="number" class="form-input" id="ohms-i" value="2"/></div>
+      <div class="form-group"><label class="form-label">Resistance (R in Ohms)</label><input type="number" class="form-input" id="ohms-r" value="10"/></div>
+    `;
+  } else if (calc === 'i') {
+    fields.innerHTML = `
+      <div class="form-group"><label class="form-label">Voltage (V in Volts)</label><input type="number" class="form-input" id="ohms-v" value="12"/></div>
+      <div class="form-group"><label class="form-label">Resistance (R in Ohms)</label><input type="number" class="form-input" id="ohms-r" value="6"/></div>
+    `;
+  } else if (calc === 'r') {
+    fields.innerHTML = `
+      <div class="form-group"><label class="form-label">Voltage (V in Volts)</label><input type="number" class="form-input" id="ohms-v" value="24"/></div>
+      <div class="form-group"><label class="form-label">Current (I in Amps)</label><input type="number" class="form-input" id="ohms-i" value="2"/></div>
+    `;
+  }
+}
+
+function calculateSimulation() {
+  const type = document.getElementById('sim-type').value;
+  const results = document.getElementById('sim-results');
+  results.style.display = 'block';
+
+  if (type === 'ohms') {
+    const calc = document.getElementById('ohms-calc').value;
+    if (calc === 'v') {
+      const i = parseFloat(document.getElementById('ohms-i').value);
+      const r = parseFloat(document.getElementById('ohms-r').value);
+      results.innerHTML = `<strong>Voltage (V) = I · R</strong> = ${i} · ${r} = <strong class="text-accent">${(i*r).toFixed(2)} Volts</strong>.`;
+    } else if (calc === 'i') {
+      const v = parseFloat(document.getElementById('ohms-v').value);
+      const r = parseFloat(document.getElementById('ohms-r').value);
+      results.innerHTML = `<strong>Current (I) = V / R</strong> = ${v} / ${r} = <strong class="text-accent">${(v/r).toFixed(3)} Amperes</strong>.`;
+    } else if (calc === 'r') {
+      const v = parseFloat(document.getElementById('ohms-v').value);
+      const i = parseFloat(document.getElementById('ohms-i').value);
+      results.innerHTML = `<strong>Resistance (R) = V / I</strong> = ${v} / ${i} = <strong class="text-accent">${(v/i).toFixed(2)} Ohms</strong>.`;
+    }
+  } else if (type === 'voltage-divider') {
+    const vin = parseFloat(document.getElementById('vd-vin').value);
+    const r1 = parseFloat(document.getElementById('vd-r1').value);
+    const r2 = parseFloat(document.getElementById('vd-r2').value);
+    const vout = vin * r2 / (r1 + r2);
+    results.innerHTML = `
+      <strong>Output Voltage across R2:</strong><br/>
+      Formula: Vout = Vin · R2 / (R1 + R2)<br/>
+      Vout = ${vin} · ${r2} / (${r1} + ${r2}) = <strong class="text-accent">${vout.toFixed(2)} Volts</strong>.
+    `;
+  } else if (type === 'current-divider') {
+    const iin = parseFloat(document.getElementById('cd-iin').value);
+    const r1 = parseFloat(document.getElementById('cd-r1').value);
+    const r2 = parseFloat(document.getElementById('cd-r2').value);
+    const i1 = iin * r2 / (r1 + r2);
+    const i2 = iin * r1 / (r1 + r2);
+    results.innerHTML = `
+      <strong>Current Divider Results:</strong><br/>
+      Current through R1: I1 = Iin · R2 / (R1 + R2) = <strong class="text-accent">${i1.toFixed(3)} A</strong><br/>
+      Current through R2: I2 = Iin · R1 / (R1 + R2) = <strong class="text-accent">${i2.toFixed(3)} A</strong>
+    `;
+  } else if (type === 'thevenin') {
+    const vth = parseFloat(document.getElementById('th-vth').value);
+    const rth = parseFloat(document.getElementById('th-rth').value);
+    const rl = parseFloat(document.getElementById('th-rl').value);
+    const il = vth / (rth + rl);
+    const vl = il * rl;
+    results.innerHTML = `
+      <strong>Thevenin Analysis:</strong><br/>
+      Load Current (IL) = Vth / (Rth + RL) = ${vth} / (${rth} + ${rl}) = <strong class="text-accent">${(il*1000).toFixed(2)} mA</strong>.<br/>
+      Voltage across Load (VL) = IL · RL = <strong class="text-accent">${vl.toFixed(2)} Volts</strong>.
+    `;
+  } else if (type === 'max-power') {
+    const vth = parseFloat(document.getElementById('mp-vth').value);
+    const rth = parseFloat(document.getElementById('mp-rth').value);
+    const pmax = (vth * vth) / (4 * rth);
+    results.innerHTML = `
+      <strong>Max Power Transfer Theorem:</strong><br/>
+      For max power transfer, set Load Resistance <strong>RL = Rth = ${rth} Ohms</strong>.<br/>
+      Pmax = Vth² / (4 · Rth) = ${vth}² / (4 · ${rth}) = <strong class="text-accent">${pmax.toFixed(2)} Watts</strong>.
+    `;
+  } else if (type === 'ac-resonance') {
+    const l = parseFloat(document.getElementById('ac-l').value);
+    const c = parseFloat(document.getElementById('ac-c').value);
+    const fr = 1 / (2 * Math.PI * Math.sqrt(l * c));
+    results.innerHTML = `
+      <strong>AC Resonant Frequency Result:</strong><br/>
+      Formula: fr = 1 / (2π · √(L · C))<br/>
+      fr = <strong class="text-accent">${fr.toFixed(2)} Hz</strong> (${(fr/1000).toFixed(2)} kHz).
+    `;
+  }
+}
+
+/* ============================================================
+   SCIENTIFIC CALCULATOR CONTROLLER
+   ============================================================ */
+function pressCalc(val) {
+  const displayVal = document.getElementById('calc-val-display');
+  const displayExpr = document.getElementById('calc-expr-display');
+
+  if (val === 'C') {
+    APP.calcInput = '';
+    APP.calcExpression = '';
+    displayVal.textContent = '0';
+    displayExpr.textContent = '';
+  } else if (val === 'Back') {
+    APP.calcInput = APP.calcInput.slice(0, -1);
+    displayVal.textContent = APP.calcInput || '0';
+  } else if (val === 'sin' || val === 'cos' || val === 'tan' || val === 'log' || val === 'ln' || val === 'sqrt') {
+    APP.calcInput += val + '(';
+    displayVal.textContent = APP.calcInput;
+  } else if (val === '=') {
+    if (!APP.calcInput) return;
+    const res = runCalculator(APP.calcInput);
+    displayExpr.textContent = APP.calcInput + ' =';
+    displayVal.textContent = res;
+    if (res !== 'Error') {
+      APP.calcMemory = parseFloat(res); 
+      APP.calcInput = res.toString();
+    }
+  } else if (val === 'MR') {
+    APP.calcInput += APP.calcMemory.toString();
+    displayVal.textContent = APP.calcInput;
+  } else {
+    APP.calcInput += val;
+    displayVal.textContent = APP.calcInput;
+  }
+}
+
+function runCalculator(expr) {
+  // Let's replace constants and functions with Math properties safely
+  let processed = expr
+    .replace(/pi/g, 'Math.PI')
+    .replace(/e/g, 'Math.E')
+    .replace(/sin\(/g, 'Math.sin(')
+    .replace(/cos\(/g, 'Math.cos(')
+    .replace(/tan\(/g, 'Math.tan(')
+    .replace(/log\(/g, 'Math.log10(')
+    .replace(/ln\(/g, 'Math.log(')
+    .replace(/sqrt\(/g, 'Math.sqrt(')
+    .replace(/\^/g, '**');
+
+  try {
+    // Standard safe evaluation check
+    if (!/^[\d+\-*/\s.()MathPIEsincoastnlg10qrt**]+$/.test(processed.replace(/Math\.[A-Z_]+|Math\.[a-z0-9]+/g, ''))) {
+      throw new Error("Invalid characters");
+    }
+    let val = Function(`"use strict"; return (${processed})`)();
+    return Number.isFinite(val) ? val : 'Error';
+  } catch (e) {
+    return 'Error';
+  }
+}
+
+/* ============================================================
+   QUIZ CENTER
+   ============================================================ */
+const QUIZ_QUESTIONS = {
+  beginner: [
+    {q:'What does AND gate produce when both inputs are 1?',opts:['0','1','Undefined','Depends on voltage'],ans:1,exp:'AND gate produces HIGH output (1) only when ALL inputs are HIGH (1).'},
+    {q:'Which transform converts time-domain to frequency-domain?',opts:['Z-Transform','Laplace Transform','Fourier Transform','All of the above'],ans:2,exp:'Fourier Transform converts a time-domain signal x(t) to its frequency-domain representation X(f).'},
+    {q:'What is the full form of MOSFET?',opts:['Metal Oxide Silicon Field Effect Transistor','Metal Oxide Semiconductor Field Effect Transistor','Metal Output Signal Field Effect Transistor','None'],ans:1,exp:'MOSFET = Metal-Oxide-Semiconductor Field-Effect Transistor.'},
+    {q:'In 8085, how many bits is the data bus?',opts:['4-bit','8-bit','16-bit','32-bit'],ans:1,exp:'8085 has an 8-bit data bus and a 16-bit address bus.'},
+    {q:'What is the bandwidth of AM signal with message bandwidth W?',opts:['W','2W','W/2','4W'],ans:1,exp:'AM signal bandwidth = 2W (two sidebands, each of bandwidth W).'},
+  ],
+  intermediate: [
+    {q:'The z-transform of the unit step sequence u[n] is:',opts:['z/(z-1)','1/(z-1)','z','1/z'],ans:0,exp:'Z{u[n]} = z/(z-1), valid for |z| > 1.'},
+    {q:'In a CMOS inverter, when Vin = VDD, the output is:',opts:['VDD','0','VDD/2','Undefined'],ans:1,exp:'When Vin = VDD (HIGH), nMOS is ON, pMOS is OFF, pulling output to GND (0).'},
+    {q:'Shannon capacity C = B·log₂(1+S/N). If B=4kHz and SNR=15, C is:',opts:['16 kbps','32 kbps','8 kbps','4 kbps'],ans:0,exp:'C = 4000·log₂(1+15) = 4000·log₂(16) = 4000·4 = 16,000 bps = 16 kbps.'},
+  ],
+  advanced: [
+    {q:'The unit impulse response of a system with transfer function H(s) = 1/(s²+3s+2) is:',opts:['e^(-t) - e^(-2t)','e^(-t) + e^(-2t)','2e^(-t) - e^(-2t)','e^(-t)·cos(t)'],ans:0,exp:'Partial fractions: H(s)=1/((s+1)(s+2))=1/(s+1)-1/(s+2). Inverse L: h(t) = e^(-t) - e^(-2t).'},
+  ]
+};
+
+let quizLevel = 'beginner', quizIdx = 0, quizScore = 0, quizTimer = null, quizTimeLeft = 0, quizAnswersMap = {};
+
+function renderQuiz() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header"><div class="section-h-title">\uD83E\uDDE0 Quiz Center</div></div>
+    <div class="quiz-start">
+      <div class="quiz-icon">\u1F9E0</div>
+      <h3 style="font-size:1.4rem;font-weight:800;margin-bottom:8px;">Test Your ECE Knowledge</h3>
+      <p class="text-muted mb-4">Choose a difficulty level to start a quiz.</p>
+      <div class="quiz-select-grid" style="margin:20px 0;">
+        <div class="quiz-level-btn active" onclick="setQuizLevel('beginner')"><div class="quiz-level-icon">\uD83C\uDF31</div><div class="quiz-level-name">Beginner</div></div>
+        <div class="quiz-level-btn" onclick="setQuizLevel('intermediate')"><div class="quiz-level-icon">\u26A1</div><div class="quiz-level-name">Intermediate</div></div>
+        <div class="quiz-level-btn" onclick="setQuizLevel('advanced')"><div class="quiz-level-icon">\uD83D\uDD25</div><div class="quiz-level-name">Advanced</div></div>
+      </div>
+      <button class="btn btn-primary btn-lg" onclick="beginQuiz()">Start Quiz \u2192</button>
+    </div>
+  `;
+}
+
+function setQuizLevel(l) {
+  quizLevel = l;
+  document.querySelectorAll('.quiz-level-btn').forEach(b=>b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+function startQuiz(subjectId, level) {
+  quizLevel = level;
+  navigateTo('quiz');
+  setTimeout(beginQuiz, 100);
+}
+
+function beginQuiz() {
+  quizIdx = 0; quizScore = 0; quizAnswersMap = {};
+  quizTimeLeft = 15*60;
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = '<div class="quiz-active" id="quiz-active"></div>';
+  renderQuizQuestion();
+  if (quizTimer) clearInterval(quizTimer);
+  quizTimer = setInterval(()=>{
+    quizTimeLeft--;
+    const el = document.getElementById('quiz-timer-display');
+    if (el) {
+      const m = Math.floor(quizTimeLeft/60).toString().padStart(2,'0');
+      const s = (quizTimeLeft%60).toString().padStart(2,'0');
+      el.textContent = `${m}:${s}`;
+    }
+    if (quizTimeLeft <= 0) { clearInterval(quizTimer); showQuizResult(); }
+  }, 1000);
+}
+
+function renderQuizQuestion() {
+  const qs = QUIZ_QUESTIONS[quizLevel];
+  const q = qs[quizIdx];
+  const letters = ['A','B','C','D'];
+  const container = document.getElementById('quiz-active');
+  if (!container) return;
+  container.innerHTML = `
+    <div class="quiz-header">
+      <div style="font-weight:700;font-size:0.9rem;">${quizIdx+1}/${qs.length}</div>
+      <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:${((quizIdx)/qs.length)*100}%"></div></div>
+      <div class="quiz-timer" id="quiz-timer-display">15:00</div>
+    </div>
+    <div class="quiz-question-card">
+      <div class="quiz-q-num">Question ${quizIdx+1} of ${qs.length}</div>
+      <div class="quiz-q-text">${q.q}</div>
+      <div class="quiz-options" id="quiz-options">
+        ${q.opts.map((opt,i)=>`
+          <div class="quiz-option" id="opt-${i}" onclick="selectOption(${i})">
+            <div class="quiz-option-letter">${letters[i]}</div>
+            <div>${opt}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div id="quiz-explanation" style="display:none;margin-top:16px;background:var(--bg-secondary);border-radius:12px;padding:14px;font-size:0.85rem;color:var(--text-secondary);border-left:4px solid var(--accent);">
+        <strong>Explanation:</strong> ${q.exp}
+      </div>
+      <div class="quiz-nav">
+        <button class="btn btn-secondary" onclick="skipQuestion()">Skip \u2192</button>
+        <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuestion()" style="display:none;">Next \u2192</button>
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(i) {
+  if (quizAnswersMap[quizIdx] !== undefined) return;
+  const qs = QUIZ_QUESTIONS[quizLevel];
+  const q = qs[quizIdx];
+  quizAnswersMap[quizIdx] = i;
+  document.querySelectorAll('.quiz-option').forEach((el,j)=>{
+    el.style.pointerEvents = 'none';
+    if (j === q.ans) el.classList.add('correct');
+    else if (j === i && i !== q.ans) el.classList.add('wrong');
+  });
+  if (i === q.ans) quizScore++;
+  document.getElementById('quiz-explanation').style.display = 'block';
+  document.getElementById('quiz-next-btn').style.display = 'inline-flex';
+}
+
+function skipQuestion() {
+  quizAnswersMap[quizIdx] = -1;
+  nextQuestion();
+}
+
+function nextQuestion() {
+  const qs = QUIZ_QUESTIONS[quizLevel];
+  quizIdx++;
+  if (quizIdx >= qs.length) { clearInterval(quizTimer); showQuizResult(); }
+  else renderQuizQuestion();
+}
+
+function showQuizResult() {
+  const qs = QUIZ_QUESTIONS[quizLevel];
+  const total = qs.length;
+  const pct = Math.round((quizScore/total)*100);
+  const container = document.getElementById('quiz-active');
+  if (!container) return;
+  container.innerHTML = `
+    <div class="quiz-result">
+      <div class="result-score-circle">
+        <div class="result-score-num">${pct}%</div>
+        <div class="result-score-label">Score</div>
+      </div>
+      <h3>Quiz Complete!</h3>
+      <div style="font-size:1rem;color:var(--text-secondary);margin-bottom:24px;">
+        You scored <strong>${quizScore}/${total}</strong>
+      </div>
+      <button class="btn btn-primary" onclick="renderQuiz()">Go Back</button>
+    </div>
+  `;
+}
+
+/* ============================================================
+   DISCUSSIONS
+   ============================================================ */
+function renderDiscussions() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header">
+      <div class="section-h-title">\uD83D\uDCAC Discussion Forum</div>
+      <button class="btn btn-primary btn-sm" onclick="newPost()">+ New Post</button>
+    </div>
+    <div id="posts-container">
+      ${renderPosts()}
+    </div>
+  `;
+}
+
+function renderPosts() {
+  return APP.posts.map((post,i)=>`
+    <div class="forum-post" id="forum-post-${i}">
+      <div class="forum-post-header">
+        <div class="forum-avatar" style="background:${post.color}20;color:${post.color}">${post.avatar}</div>
+        <div>
+          <div class="forum-post-title" onclick="toggleReplies(${i})">${post.title}</div>
+          <div class="forum-post-meta">${post.author} • ${post.subject}</div>
+        </div>
+      </div>
+      <div class="forum-post-text">${post.text}</div>
+      <div class="forum-post-footer">
+        <button class="forum-action" onclick="likePost(${i})">\u2764\uFE0F ${post.likes}</button>
+        <button class="forum-action" onclick="toggleReplies(${i})">\uD83D\uDCAC ${post.replies.length} Replies</button>
+      </div>
+      <div id="replies-${i}" style="display:none;" class="replies-section">
+        ${post.replies.map(r=>`
+          <div class="reply-item">
+            <strong>${r.author}:</strong> ${r.text}
+          </div>
+        `).join('')}
+        <div style="margin-top:12px;display:flex;gap:8px;">
+          <input type="text" class="form-input" placeholder="Write a reply..." id="reply-input-${i}" style="flex:1;"/>
+          <button class="btn btn-primary btn-sm" onclick="submitReply(${i})">Reply</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function likePost(i) {
+  APP.posts[i].likes++;
+  localStorage.setItem('ece_posts', JSON.stringify(APP.posts));
+  renderDiscussions();
+}
+
+function toggleReplies(i) {
+  const el = document.getElementById('replies-'+i);
+  if (el) el.style.display = el.style.display==='none'?'block':'none';
+}
+
+function submitReply(i) {
+  const inp = document.getElementById('reply-input-'+i);
+  const text = inp?.value.trim();
+  if (!text) return;
+  APP.posts[i].replies.push({
+    author: APP.currentUser.name, avatar: APP.currentUser.avatar,
+    color: '#3b82f6', text, time: 'Just now'
+  });
+  localStorage.setItem('ece_posts', JSON.stringify(APP.posts));
+  renderDiscussions();
+  setTimeout(()=>toggleReplies(i), 100);
+}
+
+function newPost() {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">\uD83D\uDCAC New Discussion Post</div>
+      <button class="modal-close" onclick="closeModal()">\u2715</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="new-post-title" placeholder="Enter topic"/></div>
+      <div class="form-group"><label class="form-label">Subject</label>
+        <select class="form-input" id="new-post-subject">
+          ${SUBJECTS.map(s=>`<option>${s.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Details</label><textarea class="form-input" id="new-post-text"></textarea></div>
+      <button class="btn btn-primary" onclick="submitNewPost()">Post</button>
+    </div>
+  `);
+}
+
+function submitNewPost() {
+  const title = document.getElementById('new-post-title')?.value.trim();
+  const subject = document.getElementById('new-post-subject')?.value;
+  const text = document.getElementById('new-post-text')?.value.trim();
+  if (!title||!text) return;
+  APP.posts.unshift({
+    id: Date.now(), author: APP.currentUser.name, avatar: APP.currentUser.avatar,
+    color: '#3b82f6', title, text, subject, likes: 0, replies: [], time: 'Just now'
+  });
+  localStorage.setItem('ece_posts', JSON.stringify(APP.posts));
+  closeModal();
+  renderDiscussions();
+}
+
+/* ============================================================
+   PROFILE
+   ============================================================ */
+function renderProfile() {
+  const u = APP.currentUser;
+  const content = document.getElementById('app-page-content');
+  const totalHours = APP.studyLogs.reduce((acc, curr) => acc + parseFloat(curr.hours), 0) + u.studyHours;
+  
+  content.innerHTML = `
+    <div class="card">
+      <div class="profile-banner">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar">${u.avatar}</div>
+        </div>
+      </div>
+      <div class="profile-info">
+        <h2 class="profile-name">${u.name}</h2>
+        <p class="profile-role">${u.dept} • ${u.semester}</p>
+        
+        <div class="profile-skills">
+          ${u.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
+        </div>
+
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <div class="profile-stat-value">${totalHours}h</div>
+            <div class="profile-stat-label">Hours Studied</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-value">${u.quizScore}%</div>
+            <div class="profile-stat-label">Quiz Avg</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-value">${APP.bookmarks.length}</div>
+            <div class="profile-stat-label">Saved Bookmarks</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+function renderSettings() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header"><div class="section-h-title">\u2699\uFE0F Settings</div></div>
+    <div class="settings-section">
+      <div class="settings-item">
+        <div><div class="settings-label">Dark Mode</div><div class="settings-desc">Switch between light and dark themes.</div></div>
+        <label class="toggle-switch"><input type="checkbox" id="dark-mode-toggle" ${APP.theme==='dark'?'checked':''} onchange="toggleTheme()"/><span class="toggle-slider"></span></label>
+      </div>
+      <div class="settings-item">
+        <div><div class="settings-label">Email Notifications</div><div class="settings-desc">Receive weekly study summaries and comments.</div></div>
+        <label class="toggle-switch"><input type="checkbox" checked/><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   NOTIFICATIONS
+   ============================================================ */
+function renderNotifications() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header"><div class="section-h-title">\uD83D\uDD14 Notifications</div></div>
+    <div class="card">
+      <div class="notif-item unread">
+        <div class="notif-icon-wrap" style="background:var(--accent-glow); color:var(--accent);">\uD83D\uDCCA</div>
+        <div>
+          <div class="notif-title">Weekly Progress Report Available</div>
+          <div class="notif-body">Your learning metrics for the week have been calculated. You completed 5 new syllabus topics.</div>
+          <div class="notif-time">2 hours ago</div>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-icon-wrap" style="background:#10b98120; color:#10b981;">\uD83E\uDDE0</div>
+        <div>
+          <div class="notif-title">New Quiz Assigned: VLSI Layout</div>
+          <div class="notif-body">Admin added a VLSI layout intermediate quiz. Attempt it now to boost your score.</div>
+          <div class="notif-time">Yesterday</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   ADMIN: MANAGE STUDENTS
+   ============================================================ */
+function renderManageStudents() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header">
+      <div class="section-h-title">\uD83D\uDC65 Manage Students</div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Student</th><th>Email</th><th>Role</th><th>Quiz Score</th></tr></thead>
+        <tbody>
+          ${APP.users.map(u=>`
+            <tr>
+              <td>${u.name}</td>
+              <td>${u.email}</td>
+              <td>${u.role}</td>
+              <td>${u.quizScore}%</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderManageNotes() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header">
+      <div class="section-h-title">\uD83D\uDDC4 Manage Notes</div>
+      <button class="btn btn-primary btn-sm" onclick="uploadNote()">+ Upload Note</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Title</th><th>Subject</th><th>Size</th><th>Action</th></tr></thead>
+        <tbody>
+          ${NOTES_DATA.map(n=>`
+            <tr>
+              <td>${n.title}</td>
+              <td>${n.subject}</td>
+              <td>${n.size}</td>
+              <td><button class="btn btn-danger btn-sm" onclick="showToast('Deleted!','error')">Delete</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function uploadNote() {
+  showModal(`
+    <div class="modal-header"><div class="modal-title">Upload Note</div><button class="modal-close" onclick="closeModal()">\u2715</button></div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="form-group"><label class="form-label">Note Title</label><input type="text" class="form-input" id="new-note-title" placeholder="Enter note title"/></div>
+      <div class="form-group"><label class="form-label">Subject</label><select class="form-input" id="new-note-subj">${SUBJECTS.map(s=>`<option>${s.name}</option>`).join('')}</select></div>
+      <button class="btn btn-primary" onclick="submitUploadNote()">Upload</button>
+    </div>
+  `);
+}
+
+function submitUploadNote() {
+  const t = document.getElementById('new-note-title').value.trim();
+  const s = document.getElementById('new-note-subj').value;
+  if (!t) return;
+  NOTES_DATA.push({title: t, subject: s, size: '1.2 MB', pages: 30});
+  closeModal();
+  renderManageNotes();
+  showToast('Note added successfully!', 'success');
+}
+
+function renderManageSubjects() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header"><div class="section-h-title">\uD83D\uDCDA Manage Subjects</div></div>
+    <div class="subjects-grid">
+      ${SUBJECTS.map(s=>`
+        <div class="subject-card">
+          <div class="subject-card-top" style="background:${s.color}20">${s.icon}</div>
+          <div class="subject-card-body">
+            <div class="subject-card-title">${s.name}</div>
+            <div class="subject-card-desc">${s.units.length} Units</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderManageQuiz() {
+  const content = document.getElementById('app-page-content');
+  content.innerHTML = `
+    <div class="section-header"><div class="section-h-title">\uD83E\uDDE0 Manage Quiz Bank</div></div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Question</th><th>Level</th></tr></thead>
+        <tbody>
+          ${QUIZ_QUESTIONS.beginner.map(q=>`<tr><td>${q.q}</td><td>Beginner</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ============================================================
+   GLOBAL SEARCH
+   ============================================================ */
+function handleSearch(q) {
+  if (!q || q.length < 2) return;
+  const results = SUBJECTS.filter(s=>s.name.toLowerCase().includes(q.toLowerCase()));
+  if (results.length > 0) {
+    showToast(`Found subject: ${results[0].name}`, 'info');
+  }
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+function showModal(html, maxWidth='500px') {
+  const container = document.getElementById('modal-container');
+  container.innerHTML = `
+    <div class="modal-overlay" onclick="handleModalClick(event)">
+      <div class="modal-box" style="max-width:${maxWidth}" onclick="event.stopPropagation()">
+        ${html}
+      </div>
+    </div>`;
+}
+function closeModal() {
+  document.getElementById('modal-container').innerHTML = '';
+}
+function handleModalClick(e) {
+  if (e.target.classList.contains('modal-overlay')) closeModal();
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(message, type='info') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span>ℹ️</span>${message}`;
+  container.appendChild(toast);
+  setTimeout(()=>toast.remove(), 3000);
+}
+
+/* ============================================================
+   FAQ TOGGLE
+   ============================================================ */
+function toggleFaq(el) {
+  el.classList.toggle('open');
+}
+
+/* ============================================================
+   VIDEOS DB
+   ============================================================ */
+const ALL_VIDEOS = [
+  {title:'Ohm\'s Law & Kirchhoff\'s Laws Explained',url:'https://www.youtube.com/embed/OGaFPaLMEJ0',channel:'Neso Academy',dur:'16:22',subject:'Network Theory'},
+  {title:'Thevenin\'s Theorem Circuit Analysis',url:'https://www.youtube.com/embed/aZ-1k-V0h3w',channel:'Neso Academy',dur:'25:40',subject:'Network Theory'},
+  {title:'Norton\'s Theorem Tutorial',url:'https://www.youtube.com/embed/P4c7b8v0Pcc',channel:'Education 4u',dur:'19:15',subject:'Network Theory'},
+  {title:'Superposition Theorem Guide',url:'https://www.youtube.com/embed/q3N1j4JbV1M',channel:'Neso Academy',dur:'21:10',subject:'Network Theory'},
+  {title:'Fourier Transform Visualized',url:'https://www.youtube.com/embed/spUNpyF58BY',channel:'3Blue1Brown',dur:'20:57',subject:'Signals & Systems'},
+  {title:'MOSFET Saturation & Triode Regions',url:'https://www.youtube.com/embed/o4_NeqlJgOs',channel:'Learn Engineering',dur:'12:45',subject:'Analog Electronics'},
+];
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener('load', ()=>{
+  const savedTheme = localStorage.getItem('ece_theme') || 'dark';
+  APP.theme = savedTheme;
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  initDB();
+
+  setTimeout(()=>{
+    document.getElementById('loading-screen').style.opacity = '0';
+    setTimeout(()=>{
+      document.getElementById('loading-screen').style.display = 'none';
+      showPage('landing');
+    }, 500);
+  }, 1000);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1448 @@
+Here is a detailed Anti Gravity AI prompt for your project:
+
+Mini Learning Portal for ECE Students – Detailed AI Prompt
+
+Project Title: Mini Learning Portal for Electronics and Communication Engineering (ECE) Students
+
+Prompt:
+
+You are a Senior Full Stack Developer, UI/UX Designer, AI Engineer, Firebase Expert, and Educational Technology Specialist.
+
+Build a modern, responsive, production-ready web application called Mini Learning Portal for ECE Students.
+
+The portal should help Electronics and Communication Engineering students learn concepts easily through AI assistance, notes, formulas, virtual tools, circuit galleries, project ideas, quizzes, and progress tracking.
+
+
+---
+
+Theme & Design
+
+Professional Blue Theme
+
+Modern UI/UX
+
+Responsive Design (Mobile, Tablet, Desktop)
+
+Attractive ECE-related illustrations
+
+Card-based Dashboard
+
+Smooth Animations
+
+Dark Mode and Light Mode
+
+Student-Friendly Interface
+
+
+
+---
+
+Authentication Module
+
+Login Page
+
+Features:
+
+Student Login
+
+Email Login
+
+Password Login
+
+Show/Hide Password
+
+Remember Me
+
+Forgot Password
+
+Social Login
+
+Google
+
+GitHub
+
+
+
+Registration Page
+
+Fields:
+
+Name
+
+Register Number
+
+Department
+
+Year
+
+Email
+
+Password
+
+Confirm Password
+
+
+Logout Module
+
+Secure Logout
+
+Session Management
+
+
+
+---
+
+Dashboard
+
+After Login Show:
+
+Welcome Message
+
+Student Information
+
+Learning Progress
+
+AI Assistant Access
+
+Notifications
+
+Latest Notes
+
+Recent Activities
+
+Daily Learning Goal
+
+Quick Navigation Cards
+
+
+Dashboard Cards:
+
+1. AI Tutor
+
+
+2. ECE Notes
+
+
+3. Formula Library
+
+
+4. Virtual Formula Calculator
+
+
+5. Circuit Gallery
+
+
+6. AI Questions
+
+
+7. Project Ideas
+
+
+8. Quiz Center
+
+
+9. Video Tutorials
+
+
+10. Progress Report
+
+
+
+
+---
+
+AI Tutor Module
+
+Create an AI-powered assistant called:
+
+ECE Smart AI Assistant
+
+Functions:
+
+Answer Student Questions
+
+Explain Concepts
+
+Solve Numerical Problems
+
+Explain Circuits
+
+Explain Formulas
+
+Generate MCQs
+
+Generate Viva Questions
+
+Project Guidance
+
+Interview Preparation
+
+
+Examples:
+
+Student asks:
+
+"What is Ohm's Law?"
+
+AI Response:
+
+Definition
+
+Formula
+
+Explanation
+
+Example
+
+Real-Life Application
+
+
+Student asks:
+
+"What is Flip-Flop?"
+
+AI Response:
+
+Theory
+
+Diagram
+
+Applications
+
+Advantages
+
+
+
+---
+
+ECE Notes Module
+
+Organize Notes Semester-Wise
+
+Subjects
+
+Electronic Devices
+
+Network Theory
+
+Signals and Systems
+
+Digital Electronics
+
+Analog Electronics
+
+Communication Systems
+
+Microprocessors
+
+Embedded Systems
+
+VLSI Design
+
+Wireless Communication
+
+IoT
+
+Optical Communication
+
+
+Features:
+
+PDF Notes
+
+Download Notes
+
+Bookmark Notes
+
+Search Notes
+
+
+
+---
+
+Formula Library
+
+Create categorized formula collections.
+
+Electronic Formulas
+
+Ohm's Law
+
+Kirchhoff's Laws
+
+Power Formula
+
+Current Formula
+
+Voltage Formula
+
+
+Communication Formulas
+
+Shannon Capacity
+
+SNR
+
+Modulation Index
+
+
+Digital Electronics
+
+Boolean Algebra
+
+Logic Gate Equations
+
+
+Signal Processing
+
+Fourier Transform
+
+Laplace Transform
+
+Z-Transform
+
+
+
+---
+
+Virtual Formula Calculator
+
+Interactive Calculator
+
+Students enter values and get answers.
+
+Examples:
+
+Ohm's Law Calculator
+
+Input:
+
+Voltage
+
+Current
+
+
+Output:
+
+Resistance
+
+
+Power Calculator
+
+Input:
+
+Voltage
+
+Current
+
+
+Output:
+
+Power
+
+
+Frequency Calculator
+
+Input:
+
+Time Period
+
+
+Output:
+
+Frequency
+
+
+
+---
+
+Circuit Gallery
+
+Create a visual gallery containing:
+
+Basic Circuits
+
+Resistor Circuit
+
+Capacitor Circuit
+
+Inductor Circuit
+
+
+Digital Circuits
+
+AND Gate
+
+OR Gate
+
+XOR Gate
+
+NAND Gate
+
+NOR Gate
+
+
+Communication Circuits
+
+AM Modulator
+
+FM Modulator
+
+
+Embedded Circuits
+
+Arduino Projects
+
+Raspberry Pi Projects
+
+
+Features:
+
+Images
+
+Descriptions
+
+Working Principle
+
+Applications
+
+
+
+---
+
+AI Question Bank
+
+Generate Questions Automatically
+
+Types
+
+MCQ
+
+Short Answer
+
+Long Answer
+
+Viva Questions
+
+Interview Questions
+
+
+Difficulty Levels:
+
+Easy
+
+Medium
+
+Hard
+
+
+
+---
+
+Project Ideas Module
+
+Display ECE Project Ideas
+
+Categories:
+
+Beginner
+
+Smart Street Light
+
+Automatic Door
+
+
+Intermediate
+
+IoT Weather Station
+
+Smart Irrigation
+
+
+Advanced
+
+AI-Based Traffic Monitoring
+
+Smart Health Monitoring
+
+Face Recognition Attendance
+
+AI Chatbot for Education
+
+
+Each Project Includes:
+
+Abstract
+
+Components
+
+Circuit Diagram
+
+Applications
+
+
+
+---
+
+Video Learning Center
+
+Features:
+
+Embedded Educational Videos
+
+Subject-wise Videos
+
+AI Recommendations
+
+
+Categories:
+
+Electronics
+
+Communication
+
+Embedded
+
+IoT
+
+
+
+---
+
+Quiz Center
+
+Features:
+
+Topic Wise Quiz
+
+AI Generated Quiz
+
+Instant Result
+
+Leaderboard
+
+Score Tracking
+
+Certificates
+
+
+
+---
+
+My Progress Module
+
+Track:
+
+Notes Completed
+
+Quiz Scores
+
+Formula Practice
+
+AI Questions Asked
+
+Learning Time
+
+
+Display:
+
+Progress Charts
+
+Performance Analytics
+
+Weekly Reports
+
+
+
+---
+
+Notifications Module
+
+Notifications for:
+
+New Notes
+
+New Quiz
+
+New Formula
+
+New Project Ideas
+
+AI Recommendations
+
+
+
+---
+
+Student Profile Module
+
+Fields:
+
+Profile Picture
+
+Name
+
+Register Number
+
+Department
+
+Year
+
+Email
+
+Learning Statistics
+
+
+Options:
+
+Edit Profile
+
+Change Password
+
+Download Learning Report
+
+
+
+---
+
+Search Module
+
+Global Search for:
+
+Notes
+
+Formulas
+
+Circuits
+
+Videos
+
+Projects
+
+AI Questions
+
+
+
+---
+
+Additional Features
+
+ECE Dictionary
+
+Daily ECE Facts
+
+Technical News Feed
+
+Placement Preparation
+
+Resume Builder
+
+Internship Opportunities
+
+Coding Practice
+
+Discussion Forum
+
+Study Planner
+
+Calendar
+
+To-Do List
+
+Bookmark System
+
+Feedback System
+
+Contact Support
+
+
+
+---
+
+Technology Stack
+
+Frontend:
+
+HTML
+
+CSS
+
+JavaScript
+
+React.js
+
+
+Backend:
+
+Node.js
+
+Express.js
+
+
+Database:
+
+Firebase Firestore
+
+
+Authentication:
+
+Firebase Authentication
+
+
+AI Integration:
+
+OpenAI API / Gemini API
+
+
+Hosting:
+
+Firebase Hosting
+
+
+
+---
+
+Expected Output
+
+Build a complete professional Mini Learning Portal for ECE Students with:
+
+Blue Theme UI
+
+Login & Logout
+
+AI Tutor
+
+Formula Library
+
+Virtual Calculators
+
+ECE Notes
+
+Circuit Gallery
+
+AI Question Bank
+
+Project Ideas
+
+Quiz Center
+
+Video Tutorials
+
+Progress Tracking
+
+Notifications
+
+Student Profile
+
+Dashboard Analytics
+
+Mobile Responsive Design
+
+Modern Educational Interface
+
+
+This application should function as a complete digital learning ecosystem for ECE students.
+
+Convert my entire application into a fully mobile-responsive app.
+
+Requirements:
+- Android and iPhone support
+- Responsive design for all screen sizes
+- Mobile navigation menu
+- Responsive login page
+- Responsive dashboard
+- Responsive cards and tables
+- Touch-friendly buttons
+- No horizontal scrolling
+- Auto-adjust text and images
+- Mobile-friendly forms
+- Fast loading on mobile devices
+- Test for 320px, 375px, 425px, 768px screen sizes
+- Fix all mobile compatibility issues
+
+Below is a detailed master prompt you can paste into Google AI Studio, Firebase Studio, Gemini, Antigravity, Bolt, Lovable, or any AI website builder to generate your **ECE Mini Learning Portal with AI Assistant**.
+
+# ROLE
+
+You are a Senior Full Stack Software Architect, UI/UX Designer, AI Engineer, Firebase Expert, and Educational Technology Specialist.
+
+Your task is to build a complete production-ready web application called:
+
+"ECE Mini Learning Portal"
+
+The portal is designed for Electronics and Communication Engineering (ECE) students to learn subjects, watch educational videos, access notes, interact with AI, take quizzes, track progress, and communicate with faculty.
+
+The entire design theme must use a modern blue color palette.
+
+---
+
+# PRIMARY OBJECTIVE
+
+Create a responsive, mobile-friendly, modern learning platform where ECE students can:
+
+* Learn ECE subjects
+* Watch YouTube educational videos
+* Access notes and study materials
+* Chat with AI tutor
+* Ask questions 24/7
+* Take quizzes
+* Track learning progress
+* Save bookmarks
+* Download resources
+* Participate in discussions
+* View announcements
+* Manage profiles
+
+---
+
+# TECHNOLOGY STACK
+
+Frontend:
+
+* React.js
+* Next.js
+* Tailwind CSS
+* TypeScript
+
+Backend:
+
+* Firebase
+* Firestore Database
+* Firebase Authentication
+* Firebase Storage
+
+AI:
+
+* Gemini API / OpenAI API
+* Conversational AI Assistant
+* Context-Aware Student Tutor
+
+Video:
+
+* YouTube API Integration
+
+Charts:
+
+* Chart.js
+* Recharts
+
+Deployment:
+
+* Firebase Hosting
+* Vercel Support
+
+---
+
+# COLOR THEME
+
+Primary Blue:
+#0D6EFD
+
+Dark Blue:
+#0A58CA
+
+Light Blue:
+#D6E8FF
+
+Background:
+#F8FAFF
+
+Cards:
+#FFFFFF
+
+Text:
+#1A1A1A
+
+Success:
+#28A745
+
+Warning:
+#FFC107
+
+Danger:
+#DC3545
+
+---
+
+# AUTHENTICATION SYSTEM
+
+Create a beautiful login page.
+
+Features:
+
+* Email Login
+* Password Login
+* Register Account
+* Forgot Password
+* Remember Me
+* Show Password
+* Email Verification
+* Logout Button
+
+Login page must include:
+
+* ECE Portal Logo
+* Blue Gradient Background
+* Glassmorphism Card
+* Welcome Message
+* Animated Illustration
+
+---
+
+# DASHBOARD
+
+After login, redirect users to Dashboard.
+
+Dashboard should contain:
+
+* Welcome Banner
+* Student Name
+* Progress Overview
+* Recent Activity
+* Learning Statistics
+* Upcoming Tasks
+* AI Assistant Shortcut
+* Notifications
+* Recommended Videos
+* Latest Notes
+
+---
+
+# SIDEBAR MENU
+
+Create a modern collapsible sidebar.
+
+Menu Items:
+
+1. Dashboard
+2. Subjects
+3. AI Tutor
+4. Video Library
+5. Notes
+6. Quiz Center
+7. Assignments
+8. Discussions
+9. Resources
+10. Progress Tracker
+11. Bookmarks
+12. Notifications
+13. Profile
+14. Settings
+15. Logout
+
+---
+
+# SUBJECT MODULE
+
+Create separate sections:
+
+* Digital Electronics
+* Analog Electronics
+* Communication Systems
+* Signals and Systems
+* VLSI Design
+* Microprocessors
+* Embedded Systems
+* Wireless Communication
+* Antennas and Wave Propagation
+* Network Theory
+
+Each subject includes:
+
+* Description
+* Units
+* Notes
+* Videos
+* PDFs
+* Quizzes
+* AI Help Button
+
+---
+
+# AI TUTOR SYSTEM
+
+Build a powerful AI learning assistant.
+
+Capabilities:
+
+* Answer student questions
+* Explain concepts
+* Solve numerical problems
+* Generate summaries
+* Create study plans
+* Explain formulas
+* Generate quizzes
+* Provide interview questions
+* Explain diagrams
+* Give project ideas
+
+AI Chat Features:
+
+* Chat History
+* New Chat
+* Save Chat
+* Delete Chat
+* Voice Input
+* Typing Animation
+* Suggested Questions
+* Dark Mode Support
+
+---
+
+# AI CONVERSATION UI
+
+Chat layout similar to ChatGPT.
+
+Features:
+
+* User Messages
+* AI Responses
+* Code Formatting
+* Formula Support
+* Copy Response
+* Like/Dislike
+* Regenerate Answer
+
+---
+
+# VIDEO LIBRARY
+
+Integrate YouTube API.
+
+Features:
+
+* Search Videos
+* Embedded Video Player
+* Save Videos
+* Watch Later
+* Trending ECE Videos
+* Subject-wise Videos
+
+Categories:
+
+* Digital Electronics
+* Communication Systems
+* VLSI
+* Embedded Systems
+* Placement Preparation
+
+---
+
+# IMAGE LEARNING SECTION
+
+Create visual learning cards.
+
+Features:
+
+* Circuit Diagrams
+* Block Diagrams
+* Antenna Images
+* Waveforms
+* Communication Models
+
+Image Features:
+
+* Zoom
+* Full Screen
+* Download
+* AI Explanation
+
+---
+
+# NOTES SECTION
+
+Features:
+
+* PDF Viewer
+* Download Notes
+* Search Notes
+* Subject Filter
+* Favorites
+
+Support:
+
+* PDF
+* DOCX
+* PPT
+
+---
+
+# QUIZ SYSTEM
+
+Create interactive quiz module.
+
+Features:
+
+* MCQ Questions
+* Timer
+* Instant Results
+* Score Analysis
+* Leaderboard
+* Subject Wise Tests
+
+Quiz Levels:
+
+* Beginner
+* Intermediate
+* Advanced
+
+---
+
+# ASSIGNMENT MODULE
+
+Features:
+
+* Upload Assignment
+* Submission Tracking
+* Due Date Alerts
+* File Upload
+* Faculty Feedback
+
+---
+
+# DISCUSSION FORUM
+
+Features:
+
+* Ask Questions
+* Reply to Posts
+* Like Answers
+* Pin Important Topics
+* Search Discussions
+
+---
+
+# RESOURCES SECTION
+
+Include:
+
+* E-books
+* Lab Manuals
+* Previous Question Papers
+* Project Reports
+* Interview Materials
+
+---
+
+# PROGRESS TRACKER
+
+Track:
+
+* Courses Completed
+* Videos Watched
+* Notes Read
+* Quiz Scores
+* Study Hours
+
+Display:
+
+* Charts
+* Graphs
+* Analytics
+
+---
+
+# BOOKMARK FEATURE
+
+Allow students to bookmark:
+
+* Notes
+* Videos
+* AI Responses
+* Resources
+
+---
+
+# NOTIFICATION SYSTEM
+
+Notifications for:
+
+* New Notes
+* Assignments
+* Quiz Results
+* AI Updates
+* Announcements
+
+---
+
+# STUDENT PROFILE
+
+Display:
+
+* Name
+* Email
+* Profile Photo
+* Department
+* Semester
+* Skills
+* Learning Progress
+
+Editable Profile
+
+---
+
+# SETTINGS PAGE
+
+Options:
+
+* Dark Mode
+* Language Selection
+* Notification Preferences
+* Account Settings
+* Privacy Settings
+
+---
+
+# ADMIN PANEL
+
+Admin can:
+
+* Upload Notes
+* Add Videos
+* Create Quizzes
+* Manage Students
+* View Analytics
+* Send Notifications
+
+---
+
+# SEARCH SYSTEM
+
+Global Search
+
+Search:
+
+* Notes
+* Videos
+* Subjects
+* AI Chats
+* Resources
+
+---
+
+# RESPONSIVE DESIGN
+
+Support:
+
+* Desktop
+* Tablet
+* Mobile
+
+---
+
+# SECURITY
+
+Implement:
+
+* Firebase Authentication
+* Role Based Access
+* Secure APIs
+* Data Validation
+* Protected Routes
+
+---
+
+# PERFORMANCE
+
+Optimize:
+
+* Lazy Loading
+* Fast Rendering
+* Image Optimization
+* API Caching
+
+---
+
+# ANIMATIONS
+
+Use Framer Motion.
+
+Animations:
+
+* Page Transitions
+* Hover Effects
+* Card Animations
+* Loading Screens
+
+---
+
+# LANDING PAGE
+
+Create professional landing page.
+
+Sections:
+
+* Hero Banner
+* Features
+* Subjects
+* AI Tutor Preview
+* Testimonials
+* FAQ
+* Contact
+
+CTA Buttons:
+
+* Get Started
+* Login
+* Register
+
+---
+
+# FOOTER
+
+Include:
+
+* About
+* Contact
+* Privacy Policy
+* Terms
+* Social Links
+
+---
+
+# FINAL OUTPUT
+
+Generate:
+
+1. Complete Folder Structure
+2. Database Schema
+3. Firebase Configuration
+4. React Components
+5. API Integrations
+6. AI Chat Module
+7. Authentication Pages
+8. Dashboard Pages
+9. Admin Panel
+10. Responsive UI
+11. Production Ready Code
+12. Deployment Guide
+
+Build the application with professional enterprise-level UI and modern blue-themed educational design suitable for Electronics and Communication Engineering students.
+
+This prompt is detailed enough to generate a complete ECE Learning Portal with AI Tutor, YouTube integration, authentication, dashboard, quizzes, notes, discussion forum, progress tracking, and admin panel in a modern blue-themed design.
+
+
+Prompt for Pest AI
+
+You are a Senior Full Stack Developer, UI/UX Designer, Mobile App Developer, Firebase Expert, and Software Engineer.
+
+Build and fix my existing project called Mini Learning Portal for ECE created in Anti Gravity AI IDE.
+
+Main Requirements
+
+- Fix all issues that prevent the application from working on Android and iPhone devices.
+- Make the application fully responsive so it works perfectly on:
+  - Android phones
+  - iPhones
+  - Tablets
+  - Laptops
+  - Desktop computers
+- Automatically adjust all pages for different screen sizes.
+- Remove horizontal scrolling and overlapping components.
+- Optimize loading speed and touch interactions.
+
+Authentication
+
+Create a complete authentication system with:
+
+- Login
+- Register
+- Forgot Password
+- Email Verification
+- Logout
+- Secure Session Management
+
+Create a default administrator account when the application is first deployed.
+
+Default Admin Credentials
+
+- Username: admin
+- Password: Admin@123
+
+If Firebase or another backend is used, automatically create this account only if it does not already exist.
+
+User Roles
+
+Admin
+
+- Dashboard
+- Manage Students
+- Manage Notes
+- Manage Subjects
+- Manage Formula Library
+- Manage Circuit Gallery
+- Manage Question Bank
+- Upload PDFs
+- Upload Videos
+- Approve Users
+- Notifications
+- Reports
+- Profile
+- Settings
+
+Student
+
+- Dashboard
+- My Profile
+- My Progress
+- ECE Notes
+- Subject-wise Learning
+- Circuit Gallery
+- Formula Library
+- Virtual Formula Simulator
+- AI Chat Assistant for ECE Questions
+- Quiz
+- Previous Year Question Papers
+- Project Ideas
+- Notifications
+- Downloads
+- Bookmarks
+
+AI Features
+
+Add an AI Assistant that can answer Electronics and Communication Engineering questions about:
+
+- Digital Electronics
+- Analog Electronics
+- Electronic Devices
+- Signals and Systems
+- Communication Systems
+- Microprocessors
+- Microcontrollers
+- Embedded Systems
+- VLSI
+- Control Systems
+- Network Theory
+- Antennas
+- Wireless Communication
+- Optical Communication
+- IoT
+- Basic Programming
+
+The AI should provide explanations, formulas, diagrams (where possible), examples, and step-by-step solutions.
+
+UI Design
+
+Use a modern blue-themed interface with:
+
+- Responsive Dashboard
+- Beautiful Cards
+- Dark/Light Mode
+- Smooth Animations
+- Icons
+- Search
+- Filters
+- Mobile Navigation Drawer
+- Bottom Navigation for Mobile
+- Responsive Tables
+- Professional Login Page
+
+Performance
+
+- Optimize for mobile performance.
+- Fix all responsive design issues.
+- Ensure every page works correctly on mobile browsers.
+- Validate all forms.
+- Handle errors gracefully.
+
+Generate a complete production-ready application with clean code, responsive design, secure authentication, and full mobile compatibility.
